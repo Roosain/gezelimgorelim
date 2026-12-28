@@ -529,6 +529,14 @@
                     <div id="autocompleteDropdown" class="hidden absolute top-full left-0 right-0 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl z-50 max-h-48 overflow-y-auto mt-1"></div>
                 </div>
                 <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">🔗 Google Maps linki (OpenStreetMap'te yoksa)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="gmapsLink" inputmode="url" autocomplete="off" placeholder="Google Maps linkini yapıştır..." class="flex-1 min-w-0 px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs font-semibold text-white outline-none focus:ring-1 focus:ring-indigo-500">
+                        <button type="button" id="gmapsBtn" onclick="importGmaps()" class="act main" style="flex:none;height:38px;padding:0 14px">Getir</button>
+                    </div>
+                    <p class="text-[10px] text-slate-500 mt-1">Google Maps'te mekanı aç &gt; Paylaş &gt; Bağlantıyı kopyala. Konum, ad, şehir ve ilçe otomatik dolar.</p>
+                </div>
+                <div>
                     <label class="block text-xs font-bold text-slate-300 mb-1">📍 Konum (haritaya dokunarak da seçebilirsin)</label>
                     <div id="pickMap" class="w-full h-44 rounded-2xl border border-slate-800 overflow-hidden"></div>
                     <p id="pickInfo" class="text-[10px] text-slate-500 mt-1">Mekan adını yazıp listeden seç veya haritada işaretle. Şehir/ilçe otomatik dolar.</p>
@@ -1291,6 +1299,46 @@ function setPoint(la, ln) {
     pickMap.setView([la, ln], 16);
 }
 
+// ----- Google Maps linkinden konum al -----
+function parseGmaps(t) {
+    t = decodeURIComponent((t || '').trim());
+    let m, la, ln, name = '';
+    if ((m = t.match(/^\s*(-?\d{1,2}\.\d+)\s*[,;\s]\s*(-?\d{1,3}\.\d+)\s*$/))) { la = +m[1]; ln = +m[2]; }
+    else if ((m = t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/))) { la = +m[1]; ln = +m[2]; }
+    else if ((m = t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/))) { la = +m[1]; ln = +m[2]; }
+    else if ((m = t.match(/[?&](?:q|ll|query|center|destination)=(-?\d+\.\d+)[,\s+]+(-?\d+\.\d+)/))) { la = +m[1]; ln = +m[2]; }
+    if ((m = t.match(/\/maps\/place\/([^\/@?]+)/))) name = m[1].replace(/\+/g, ' ').trim();
+    return la != null && Math.abs(la) <= 90 && Math.abs(ln) <= 180 ? { la, ln, name } : null;
+}
+async function importGmaps() {
+    const inp = document.getElementById('gmapsLink'), btn = document.getElementById('gmapsBtn'), raw = inp.value.trim();
+    if (!raw) { showToast('Önce Google Maps linkini yapıştır.', 'error'); return; }
+    const url = (raw.match(/https?:\/\/\S+/) || [raw])[0];
+    btn.disabled = true; btn.textContent = '...';
+    try {
+        let r = parseGmaps(url);
+        if (!r && /goo\.gl|g\.co\/|maps\.google|google\.[a-z.]+\/maps/i.test(url)) {
+            // kısa link: yönlendirmeyi çözmeyi dene (ücretsiz CORS vekili, garanti değil)
+            try {
+                const resp = await fetch('https://corsproxy.io/?url=' + encodeURIComponent(url));
+                const html = await resp.text();
+                r = parseGmaps(html.replace(/&amp;/g, '&')) || parseGmaps((resp.url || ''));
+                if (!r) { const mm = html.match(/center=(-?\d+\.\d+)%2C(-?\d+\.\d+)/); if (mm) r = { la: +mm[1], ln: +mm[2], name: '' }; }
+                if (r && !r.name) { const nm = html.match(/<meta[^>]+property="og:title"[^>]+content="([^"]+)"/); if (nm) r.name = nm[1].replace(/\s*[-·].*$/, '').trim(); }
+            } catch (e) {}
+        }
+        if (!r) { showToast('Linkten konum çıkmadı. Tarayıcıda linki açıp adres çubuğundaki UZUN linki yapıştır veya haritadan işaretle.', 'error', 7000); return; }
+        setPoint(r.la, r.ln);
+        const t = document.getElementById('placeTitle');
+        if (r.name && !t.value) t.value = r.name;
+        try {
+            const rv = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&accept-language=tr&lat=${r.la}&lon=${r.ln}`);
+            const d = await rv.json(); fillAddress(d.address, d.display_name);
+            if (!t.value && d.name) t.value = d.name;
+        } catch (e) { showToast('Konum alındı; şehir/ilçeyi elle kontrol et.', 'info'); }
+        showToast('✅ Konum Google linkinden alındı.', 'success');
+    } finally { btn.disabled = false; btn.textContent = 'Getir'; }
+}
 function initPickMap() {
     if (!window.L) return;
     if (!pickMap) {
