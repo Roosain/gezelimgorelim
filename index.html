@@ -363,6 +363,26 @@
 
         .nav-item span.ic.plus { width: 30px; height: 30px; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: #fff; background: linear-gradient(145deg,#7c83ff,#4f46e5); box-shadow: 0 3px 0 #312e81; }
         .iconbtn.addbtn svg { display: block; }
+
+        /* ===== v1.3: kompakt üst menü + küçük alt menü ===== */
+        #appContainer > .app-header { padding: max(8px, env(safe-area-inset-top)) 12px 8px; }
+        .hd-row { display: flex; align-items: center; gap: 8px; }
+        .hd-row .logo3d.sm { width: 34px; height: 34px; border-radius: 11px; font-size: 17px; }
+        .hd-title { flex: none; min-width: 0; }
+        .hd-title .brand { font-size: 15px; white-space: nowrap; }
+        .hd-title .brand .ver { font-size: 8px; padding: 1px 5px; margin-left: 3px; }
+        .hd-title .subtle { font-size: 10px; white-space: nowrap; }
+        .hd-row .search { flex: 1; min-width: 0; height: 38px; margin: 0; padding: 0 9px; gap: 6px; border-radius: 13px; box-shadow: none; }
+        .hd-row .search span { font-size: 13px !important; }
+        .hd-row .iconbtn { width: 38px; height: 38px; border-radius: 13px; }
+        .bottom-nav { height: 56px; bottom: max(8px, env(safe-area-inset-bottom)); width: min(90vw, 470px); border-radius: 22px; }
+        .nav-item { font-size: 9px !important; gap: 1px; }
+        .nav-item span.ic { font-size: 17px; }
+        .nav-item span.ic.plus { width: 25px; height: 25px; border-radius: 9px; }
+        .nav-item span.ic.plus svg { width: 15px; height: 15px; }
+        .nav-dice { width: 54px; height: 54px; margin: -26px auto 0; border-radius: 19px; font-size: 26px !important; border-bottom-width: 4px; }
+        #appContainer { padding-bottom: 92px; }
+        main.pb-24 { padding-bottom: 84px; }
 </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
@@ -495,13 +515,10 @@
         <header class="app-header">
             <div class="hd-row">
                 <div class="logo3d sm">🗺️</div>
-                <div class="min-w-0 flex-1"><h1 class="brand">Gezelim Görelim <span class="ver" id="appVersion">v1.1</span></h1>
+                <div class="hd-title"><h1 class="brand">Gezelim Görelim <span class="ver" id="appVersion">v1.3</span></h1>
                     <div class="subtle"><span id="headerUsername"></span> · <span id="placeCounterBadge">0 Durak</span></div></div>
-                <button class="iconbtn addbtn" onclick="openMore()" aria-label="Menü"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 5.5h18M3 10.5h14M3 15.5h10M3 20.5h6"/></svg></button>
-            </div>
-            <div class="hd-search">
-                <div class="search glass"><span>🔍</span><input type="search" id="searchInput" name="mekan-arama" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="handleSearch()" placeholder="Mekan, ilçe veya şehir ara..."></div>
-                <button id="filterBtn" class="iconbtn" onclick="toggleFilters()" aria-label="Filtreler">🎚️<i id="filterDot" class="hidden"></i></button>
+                <div class="search glass"><span>🔍</span><input type="search" id="searchInput" name="mekan-arama" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="handleSearch()" placeholder="Ara..."></div>
+                <button id="filterBtn" class="iconbtn addbtn" onclick="toggleFilters()" aria-label="Filtreler"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 5.5h18M3 10.5h14M3 15.5h10M3 20.5h6"/></svg><i id="filterDot" class="hidden"></i></button>
             </div>
             <div id="filterPanel" class="hidden grid grid-cols-2 gap-2 mt-2">
                 <select id="citySelect" class="sel glass" onchange="handleCityChange()"><option value="ALL">🏙️ Şehir</option></select>
@@ -534,7 +551,7 @@
             <button id="navMap" class="nav-item" onclick="setViewMode('map')"><span class="ic">🗺️</span>Harita</button>
             <button class="nav-dice" onclick="openDice()" aria-label="Zar at">🎲</button>
             <button class="nav-item" onclick="openAddPlaceModal()"><span class="ic plus"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Ekle</button>
-            <button id="navGames" class="nav-item" onclick="openGames()"><span class="ic">🎮</span>Oyunlar</button>
+            <button id="navMore" class="nav-item" onclick="openMore()"><span class="ic">☰</span>Menü</button>
         </nav>
         <!-- DRAGGABLE & COLLAPSIBLE FLOATING ACTION BUTTON (FAB) -->
         <div id="fabContainer" class="fixed bottom-6 right-4 z-50 flex flex-col items-end gap-2.5 touch-none">
@@ -2030,7 +2047,7 @@ async function loadGames() {
 function updateGameBadge() {
     const n = gamesList.filter(g => (g.status === 'invited' && g.p2 === uid()) || (g.status === 'active' && g.turn === uid())).length;
     const b = document.getElementById('gameBadge'); if (b) { b.textContent = n; b.classList.toggle('hidden', !n); }
-    const ng = document.getElementById('navGames'); if (ng) ng.classList.toggle('dot', n > 0);
+    const nm = document.getElementById('navMore'); if (nm) nm.classList.toggle('dot', n > 0);
 }
 function onGameChange(p) {
     const n = p.new || {}, modalOpen = !document.getElementById('gamesModal').classList.contains('hidden');
