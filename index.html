@@ -267,7 +267,42 @@
         .bs-c.hit { background: #be123c; } .bs-c.hit.sunk { background: #7f1d1d; }
         .bs-c:disabled { opacity: 1; }
         .gtitle { font-size: 12px; font-weight: 800; color: #cbd5e1; text-align: left; }
-    </style>
+    
+        /* ===== v3: üst/alt menü düzeni ===== */
+        #appContainer > .app-header { position: sticky !important; top: 0; z-index: 35 !important; padding: max(10px, env(safe-area-inset-top)) 14px 10px; }
+        #appContainer > .bottom-nav { z-index: 40 !important; }
+        #appContainer > main, #appContainer > section { z-index: 1; }
+        .hd-row { display: flex; align-items: center; gap: 10px; }
+        .logo3d.sm { width: 38px; height: 38px; border-radius: 13px; font-size: 19px; flex: none; box-shadow: 0 4px 0 #312e81, 0 8px 16px rgba(79,70,229,.4); }
+        .brand { font-size: 17px; }
+        .iconbtn { flex: none; width: 42px; height: 42px; border-radius: 14px; position: relative; }
+        .iconbtn.addbtn { font-size: 24px !important; color: #fff; border: 0; background: linear-gradient(145deg,#7c83ff,#4f46e5); box-shadow: 0 4px 0 #312e81, 0 8px 16px rgba(79,70,229,.4); }
+        .hd-search { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+        .hd-search .search { flex: 1; min-width: 0; margin-top: 0; height: 44px; border-radius: 15px; }
+        #filterDot { position: absolute; top: 7px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background: #f43f5e; }
+        .seg { margin-top: 12px; }
+        main { scroll-margin-top: 150px; }
+        .bottom-nav { height: 68px; padding: 0 4px; }
+        .nav-item { height: 100%; justify-content: center; border-radius: 20px; }
+        .nav-item.on { color: #c7d2fe; }
+        .nav-item.on span.ic { transform: translateY(-1px) scale(1.12); filter: drop-shadow(0 4px 8px rgba(129,140,248,.6)); }
+        .nav-item.dot::after { top: 9px; right: calc(50% - 18px); }
+        .msheet { width: 100%; max-width: 440px; max-height: 90dvh; overflow-y: auto; padding: 10px 16px max(16px, env(safe-area-inset-bottom)); border-radius: 30px; background: rgba(15,23,42,.97); border: 1px solid #1e293b; box-shadow: 0 30px 60px rgba(0,0,0,.6); animation: pop .25s both; }
+        .mgrab { width: 44px; height: 5px; border-radius: 9px; background: #334155; margin: 2px auto 12px; }
+        .mprofile { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 20px; background: linear-gradient(135deg, rgba(99,102,241,.25), rgba(236,72,153,.15)); border: 1px solid var(--line); }
+        .mavatar { flex: none; width: 46px; height: 46px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px !important; color: #fff; background: linear-gradient(145deg,#8b93ff,#4f46e5); box-shadow: 0 4px 0 #312e81; }
+        .mname { font-weight: 900; color: #fff; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .mrole { display: inline-block; margin-top: 2px; padding: 1px 9px; border-radius: 99px; font-size: 11px !important; font-weight: 800; color: #fde68a; background: rgba(245,158,11,.15); }
+        .mclose { margin-left: auto; flex: none; width: 36px; height: 36px; border-radius: 12px; color: #94a3b8; background: rgba(255,255,255,.06); font-size: 14px !important; }
+        .mlabel { margin: 14px 4px 6px; font-size: 11px !important; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #64748b; }
+        .mgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .mtile { position: relative; min-height: 88px; padding: 10px 4px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; font-size: 12px !important; line-height: 1.2; font-weight: 800; color: #e2e8f0; background: rgba(255,255,255,.06); border: 1px solid var(--line); box-shadow: 0 4px 0 rgba(0,0,0,.35); }
+        .mtile span { font-size: 26px; line-height: 1; }
+        .mtile:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.35); }
+        .mtile.adm { color: #fde68a; background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.3); }
+        .mbadge { position: absolute; top: 6px; right: 8px; padding: 1px 7px; border-radius: 99px; font-size: 11px !important; color: #fff; background: #f43f5e; }
+        .mlogout { width: 100%; margin-top: 14px; height: 46px; border-radius: 16px; font-weight: 800; color: #fda4af; background: rgba(244,63,94,.1); border: 1px solid rgba(244,63,94,.25); }
+</style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
 
@@ -397,16 +432,17 @@
     <div id="themeFx"></div>
     <div id="appContainer" class="hidden min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
         <header class="app-header">
-            <div class="flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="logo3d">🗺️</div>
-                    <div class="min-w-0"><h1 class="brand">Gezelim Görelim</h1>
-                        <div class="subtle"><span id="headerUsername"></span> · <span id="placeCounterBadge">0 Durak</span></div></div>
-                </div>
-                <button class="iconbtn" onclick="openMore()" aria-label="Menü">⚙️</button>
+            <div class="hd-row">
+                <div class="logo3d sm">🗺️</div>
+                <div class="min-w-0 flex-1"><h1 class="brand">Gezelim Görelim</h1>
+                    <div class="subtle"><span id="headerUsername"></span> · <span id="placeCounterBadge">0 Durak</span></div></div>
+                <button class="iconbtn addbtn" onclick="openAddPlaceModal()" aria-label="Mekan ekle">＋</button>
             </div>
-            <div class="search glass"><span>🔍</span><input type="search" id="searchInput" name="mekan-arama" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="handleSearch()" placeholder="Mekan, ilçe veya şehir ara..."></div>
-            <div class="grid grid-cols-2 gap-2 mt-2">
+            <div class="hd-search">
+                <div class="search glass"><span>🔍</span><input type="search" id="searchInput" name="mekan-arama" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="handleSearch()" placeholder="Mekan, ilçe veya şehir ara..."></div>
+                <button id="filterBtn" class="iconbtn" onclick="toggleFilters()" aria-label="Filtreler">🎚️<i id="filterDot" class="hidden"></i></button>
+            </div>
+            <div id="filterPanel" class="hidden grid grid-cols-2 gap-2 mt-2">
                 <select id="citySelect" class="sel glass" onchange="handleCityChange()"><option value="ALL">🏙️ Şehir</option></select>
                 <select id="districtSelect" class="sel glass" onchange="handleDistrictChange()"><option value="ALL">🏘️ İlçe</option></select>
             </div>
@@ -436,7 +472,7 @@
             <button id="navList" class="nav-item on" onclick="setViewMode('list')"><span class="ic">🧾</span>Liste</button>
             <button id="navMap" class="nav-item" onclick="setViewMode('map')"><span class="ic">🗺️</span>Harita</button>
             <button class="nav-dice" onclick="openDice()" aria-label="Zar at">🎲</button>
-            <button class="nav-item" onclick="openAddPlaceModal()"><span class="ic">➕</span>Ekle</button>
+            <button id="navGames" class="nav-item" onclick="openGames()"><span class="ic">🎮</span>Oyunlar</button>
             <button id="navMore" class="nav-item" onclick="openMore()"><span class="ic">☰</span>Menü</button>
         </nav>
         <!-- DRAGGABLE & COLLAPSIBLE FLOATING ACTION BUTTON (FAB) -->
@@ -673,6 +709,7 @@
 
         function initAppHeaderAndViews() {
             document.getElementById('headerUsername').innerText = `${window.currentUser.username}`;
+            { const u = window.currentUser.username || '?', mu = document.getElementById('menuUser'); if (mu) { mu.textContent = u; document.getElementById('menuRole').textContent = window.currentUser.role || 'Üye'; document.getElementById('menuAvatar').textContent = u.trim().charAt(0).toUpperCase(); } }
             
             const adminBtn = document.getElementById('adminPanelBtn');
             if (window.currentUser.role === 'Kurucu' || window.currentUser.role === 'Admin') {
@@ -1582,6 +1619,9 @@ function renderCategoryPills() {
     document.getElementById('subCategoryPills').innerHTML = cats.map(c =>
         `<button class="pill ${window.currentCategoryFilter === c ? 'on' : ''}" onclick="setCategoryFilter('${c}')">${c === 'ALL' ? 'Tümü' : c}</button>`).join('');
 }
+function toggleFilters() { document.getElementById('filterPanel').classList.toggle('hidden'); }
+function updateFilterDot() { const c = document.getElementById('citySelect'), d = document.getElementById('districtSelect'), on = (c && c.value !== 'ALL') || (d && d.value !== 'ALL'); const f = document.getElementById('filterDot'); if (f) f.classList.toggle('hidden', !on); }
+document.addEventListener('change', e => { if (e.target && (e.target.id === 'citySelect' || e.target.id === 'districtSelect')) updateFilterDot(); });
 function openMore() { document.getElementById('moreSheet').classList.remove('hidden'); }
 function closeMore() { document.getElementById('moreSheet').classList.add('hidden'); }
 
@@ -1776,7 +1816,7 @@ async function loadGames() {
 function updateGameBadge() {
     const n = gamesList.filter(g => (g.status === 'invited' && g.p2 === uid()) || (g.status === 'active' && g.turn === uid())).length;
     const b = document.getElementById('gameBadge'); if (b) { b.textContent = n; b.classList.toggle('hidden', !n); }
-    const nm = document.getElementById('navMore'); if (nm) nm.classList.toggle('dot', n > 0);
+    const ng = document.getElementById('navGames'); if (ng) ng.classList.toggle('dot', n > 0);
 }
 function onGameChange(p) {
     const n = p.new || {}, modalOpen = !document.getElementById('gamesModal').classList.contains('hidden');
@@ -2075,16 +2115,32 @@ async function removePushSub() {
     </div>
 </div>
 <div id="moreSheet" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-end sm:items-center justify-center p-3" onclick="if(event.target===this)closeMore()">
-    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-3xl p-4 shadow-2xl space-y-2">
-        <button class="act main w-full" style="width:100%" onclick="closeMore();shareViaWhatsApp()">💬 Ortak Listeyi Paylaş</button>
-        <button class="act w-full" style="width:100%" onclick="closeMore();enablePush()">🔔 Bildirimleri Aç</button>
-        <button class="act w-full" style="width:100%" onclick="closeMore();openGames()">🎮 Oyunlar <span id="gameBadge" class="hidden" style="background:#f43f5e;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px">0</span></button>
-        <button class="act w-full" style="width:100%" onclick="closeMore();openTheme()">🎨 Tema & Arka Plan</button>
-        <button class="act w-full" style="width:100%" onclick="closeMore();openReco('')">💡 Tavsiye Keşfet</button>
-        <button class="act w-full" style="width:100%" onclick="closeMore();triggerRandomPlacePicker()">🎯 Listemden Rastgele Seç</button>
-        <button id="adminPanelBtn" class="hidden act w-full" style="width:100%" onclick="closeMore();openAdminModal()">👑 Yönetim Paneli</button>
-        <button class="act danger w-full" style="width:100%" onclick="closeMore();handleLogout()">🚪 Çıkış Yap</button>
-        <button class="act w-full" style="width:100%" onclick="closeMore()">Kapat</button>
+    <div class="msheet">
+        <div class="mgrab"></div>
+        <div class="mprofile">
+            <div class="mavatar" id="menuAvatar">?</div>
+            <div class="min-w-0"><div class="mname" id="menuUser">—</div><div class="mrole" id="menuRole"></div></div>
+            <button class="mclose" onclick="closeMore()" aria-label="Kapat">✕</button>
+        </div>
+        <div class="mlabel">Keşfet & Eğlen</div>
+        <div class="mgrid">
+            <button class="mtile" onclick="closeMore();openReco('')"><span>💡</span>Tavsiye<br>Keşfet</button>
+            <button class="mtile" onclick="closeMore();triggerRandomPlacePicker()"><span>🎯</span>Listemden<br>Seç</button>
+            <button class="mtile" onclick="closeMore();openGames()"><span>🎮</span>Oyunlar <b id="gameBadge" class="hidden mbadge">0</b></button>
+        </div>
+        <div class="mlabel">Liste</div>
+        <div class="mgrid">
+            <button class="mtile" onclick="closeMore();openAddPlaceModal()"><span>➕</span>Mekan<br>Ekle</button>
+            <button class="mtile" onclick="closeMore();shareViaWhatsApp()"><span>💬</span>Listeyi<br>Paylaş</button>
+            <button class="mtile" onclick="closeMore();setViewMode('map')"><span>🗺️</span>Haritada<br>Gör</button>
+        </div>
+        <div class="mlabel">Ayarlar</div>
+        <div class="mgrid">
+            <button class="mtile" onclick="closeMore();openTheme()"><span>🎨</span>Tema &<br>Arka Plan</button>
+            <button class="mtile" onclick="closeMore();enablePush()"><span>🔔</span>Bildirimleri<br>Aç</button>
+            <button id="adminPanelBtn" class="hidden mtile adm" onclick="closeMore();openAdminModal()"><span>👑</span>Yönetim<br>Paneli</button>
+        </div>
+        <button class="mlogout" onclick="closeMore();handleLogout()">🚪 Çıkış Yap</button>
     </div>
 </div>
 <div id="diceModal" class="dice-wrap hidden" onclick="if(event.target===this)closeDice()">
