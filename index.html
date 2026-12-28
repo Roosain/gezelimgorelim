@@ -316,6 +316,53 @@
         .glabel { color: #cbd5e1; }
         input.field, textarea.field { background-color: #111a2e !important; color: #f1f5f9 !important; -webkit-text-fill-color: #f1f5f9; }
         input::placeholder, textarea::placeholder { color: #64748b; opacity: 1; }
+
+        .brand .ver { font-size: 9px; font-weight: 800; letter-spacing: .02em; color: #94a3b8; background: rgba(255,255,255,.08); border: 1px solid var(--line); padding: 1px 6px; border-radius: 99px; vertical-align: middle; margin-left: 4px; }
+
+        /* ===== v1.1: tavla + haftalık plan ===== */
+        .bg-top { margin: 10px 0 8px; }
+        .bg-dice { display: flex; justify-content: center; gap: 8px; font-size: 44px; line-height: 1; color: #fff; }
+        .bg-board { background: #0b1226; border: 1px solid #1e293b; border-radius: 16px; padding: 4px; }
+        .bg-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1px; }
+        .bg-pt { position: relative; height: 148px; padding: 3px 0; display: flex; flex-direction: column; align-items: center; background: transparent; min-width: 0; }
+        .bg-pt.bot { justify-content: flex-end; flex-direction: column-reverse; }
+        .bg-pt::before { content: ''; position: absolute; inset: 0; z-index: 0; clip-path: polygon(0 0, 100% 0, 50% 92%); background: #3730a3; opacity: .75; }
+        .bg-pt.alt::before { background: #64748b; opacity: .55; }
+        .bg-pt.bot::before { clip-path: polygon(50% 8%, 0 100%, 100% 100%); }
+        .bg-pt.src { box-shadow: inset 0 0 0 2px #f59e0b; border-radius: 6px; }
+        .bg-pt.sel { box-shadow: inset 0 0 0 3px #fff; border-radius: 6px; }
+        .bg-pt.tg { box-shadow: inset 0 0 0 3px #22c55e; background: rgba(34,197,94,.22); border-radius: 6px; }
+        .bg-pt.lm::after { content: ''; position: absolute; inset: 0; background: rgba(250,204,21,.12); border-radius: 6px; }
+        .bg-ck { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: calc(100% - 2px); max-width: 27px; aspect-ratio: 1; border-radius: 50%; margin: 0 0 1px; font-style: normal; text-decoration: none; font-size: 11px !important; font-weight: 900; }
+        .bg-ck.w { background: radial-gradient(circle at 35% 30%, #fff, #cbd5e1); border: 2px solid #94a3b8; color: #0f172a; }
+        .bg-ck.b { background: radial-gradient(circle at 35% 30%, #64748b, #0f172a); border: 2px solid #475569; color: #fff; }
+        .bg-mid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6px; padding: 5px 2px; }
+        .bg-bar { height: 34px; border-radius: 10px; font-size: 11px !important; font-weight: 800; color: #cbd5e1; background: #111a2e; border: 1px solid #1e293b; }
+        .bg-bar.src { box-shadow: inset 0 0 0 2px #f59e0b; } .bg-bar.sel { box-shadow: inset 0 0 0 3px #fff; } .bg-bar.tg { box-shadow: inset 0 0 0 3px #22c55e; background: rgba(34,197,94,.2); color: #fff; }
+        .mplan { width: 100%; margin-top: 12px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; text-align: left; color: #fff; background: linear-gradient(135deg, rgba(99,102,241,.35), rgba(245,158,11,.22)); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 4px 0 rgba(0,0,0,.35); }
+        .mplan > span { font-size: 28px; } .mplan div { flex: 1; } .mplan b { display: block; font-size: 15px; } .mplan small { color: #cbd5e1; font-size: 11px; font-weight: 600; } .mplan i { font-style: normal; font-size: 22px; color: #94a3b8; }
+        .pl-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 8px; text-align: center; color: #fff; }
+        .pl-nav b { display: block; font-size: 15px; } .pl-nav small { color: #94a3b8; font-size: 11px; font-weight: 700; }
+        .pl-nav .act { min-width: 44px; padding: 0; font-size: 22px !important; }
+        .pl-day { margin-top: 8px; padding: 10px 12px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+        .pl-day.we { background: linear-gradient(135deg, rgba(245,158,11,.10), rgba(99,102,241,.10)); border-color: rgba(245,158,11,.28); }
+        .pl-day.td { box-shadow: inset 0 0 0 2px rgba(129,140,248,.7); }
+        .pl-dh { display: flex; align-items: center; justify-content: space-between; color: #fff; font-weight: 900; font-size: 14px; }
+        .pl-dh small { color: #94a3b8; font-weight: 700; font-size: 11px; }
+        .pl-dh button { height: 30px; padding: 0 12px; border-radius: 10px; font-size: 12px !important; font-weight: 800; color: #c7d2fe; background: rgba(99,102,241,.22); }
+        .pl-it { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px; border-radius: 14px; background: #0f172a; border: 1px solid #1e293b; }
+        .pl-it.done .pl-tx b { text-decoration: line-through; color: #64748b; }
+        .pl-it button { flex: none; width: 34px; height: 34px; font-size: 18px !important; }
+        .pl-tx { flex: 1; min-width: 0; cursor: pointer; } .pl-tx b { display: block; color: #fff; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .pl-tx small { display: block; color: #94a3b8; font-size: 11px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .pl-empty { margin-top: 6px; font-size: 12px; color: #64748b; font-weight: 600; }
+        .pl-list { max-height: 230px; overflow-y: auto; margin-top: 6px; display: flex; flex-direction: column; gap: 6px; }
+        .pl-pick { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; text-align: left; background: #0f172a; border: 1px solid #1e293b; color: #e2e8f0; }
+        .pl-pick.on { border-color: #818cf8; background: rgba(99,102,241,.25); }
+        .pl-pick span { font-size: 18px; } .pl-pick b { display: block; font-size: 13px; color: #fff; } .pl-pick small { display: block; font-size: 11px; color: #94a3b8; font-weight: 600; }
+
+        .nav-item span.ic.plus { width: 30px; height: 30px; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: #fff; background: linear-gradient(145deg,#7c83ff,#4f46e5); box-shadow: 0 3px 0 #312e81; }
+        .iconbtn.addbtn svg { display: block; }
 </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
@@ -448,9 +495,9 @@
         <header class="app-header">
             <div class="hd-row">
                 <div class="logo3d sm">🗺️</div>
-                <div class="min-w-0 flex-1"><h1 class="brand">Gezelim Görelim</h1>
+                <div class="min-w-0 flex-1"><h1 class="brand">Gezelim Görelim <span class="ver" id="appVersion">v1.1</span></h1>
                     <div class="subtle"><span id="headerUsername"></span> · <span id="placeCounterBadge">0 Durak</span></div></div>
-                <button class="iconbtn addbtn" onclick="openAddPlaceModal()" aria-label="Mekan ekle">＋</button>
+                <button class="iconbtn addbtn" onclick="openMore()" aria-label="Menü"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 5.5h18M3 10.5h14M3 15.5h10M3 20.5h6"/></svg></button>
             </div>
             <div class="hd-search">
                 <div class="search glass"><span>🔍</span><input type="search" id="searchInput" name="mekan-arama" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="handleSearch()" placeholder="Mekan, ilçe veya şehir ara..."></div>
@@ -486,8 +533,8 @@
             <button id="navList" class="nav-item on" onclick="setViewMode('list')"><span class="ic">🧾</span>Liste</button>
             <button id="navMap" class="nav-item" onclick="setViewMode('map')"><span class="ic">🗺️</span>Harita</button>
             <button class="nav-dice" onclick="openDice()" aria-label="Zar at">🎲</button>
+            <button class="nav-item" onclick="openAddPlaceModal()"><span class="ic plus"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Ekle</button>
             <button id="navGames" class="nav-item" onclick="openGames()"><span class="ic">🎮</span>Oyunlar</button>
-            <button id="navMore" class="nav-item" onclick="openMore()"><span class="ic">☰</span>Menü</button>
         </nav>
         <!-- DRAGGABLE & COLLAPSIBLE FLOATING ACTION BUTTON (FAB) -->
         <div id="fabContainer" class="fixed bottom-6 right-4 z-50 flex flex-col items-end gap-2.5 touch-none">
@@ -543,12 +590,12 @@
                     <div id="autocompleteDropdown" class="hidden absolute top-full left-0 right-0 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl z-50 max-h-48 overflow-y-auto mt-1"></div>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1">🔗 Google Maps linki (OpenStreetMap'te yoksa)</label>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">🔗 Google / Apple Haritalar linki (OpenStreetMap'te yoksa)</label>
                     <div class="flex gap-2">
-                        <input type="text" id="gmapsLink" inputmode="url" autocomplete="off" placeholder="Google Maps linkini yapıştır..." class="flex-1 min-w-0 px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs font-semibold text-white outline-none focus:ring-1 focus:ring-indigo-500">
+                        <input type="text" id="gmapsLink" inputmode="url" autocomplete="off" placeholder="Google veya Apple Haritalar linkini yapıştır..." class="flex-1 min-w-0 px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs font-semibold text-white outline-none focus:ring-1 focus:ring-indigo-500">
                         <button type="button" id="gmapsBtn" onclick="importGmaps()" class="act main" style="flex:none;height:38px;padding:0 14px">Getir</button>
                     </div>
-                    <p class="text-[10px] text-slate-500 mt-1">Google Maps'te mekanı aç &gt; Paylaş &gt; Bağlantıyı kopyala. Konum, ad, şehir ve ilçe otomatik dolar.</p>
+                    <p class="text-[10px] text-slate-500 mt-1">Google Maps veya Apple Haritalar'da mekanı aç &gt; Paylaş &gt; Bağlantıyı kopyala. Konum, ad, şehir ve ilçe otomatik dolar.</p>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-300 mb-1">📍 Konum (haritaya dokunarak da seçebilirsin)</label>
@@ -917,6 +964,7 @@
 
         // ADD / EDIT / DELETE MODAL MANAGEMENT
         function openAddPlaceModal() {
+            window.planAfterAdd = null;
             resetPhotos([]);
             if (!canAdd()) { showToast('🚫 Durak ekleme yetkiniz yok.', 'error'); return; }
             document.getElementById('modalTitle').innerHTML = `<span class="text-indigo-400">✨</span> <span>Yeni Durak Ekle</span>`;
@@ -1123,7 +1171,7 @@ async function handleRegisterSubmit(e) {
 async function handleLogout() {
     await removePushSub();
     try { await supabaseClient.removeAllChannels(); } catch (e) {}
-    rtStarted = false; presenceState = {}; gamesList = []; curGameId = null; clearInterval(gameTick);
+    rtStarted = false; presenceState = {}; gamesList = []; curGameId = null; planItems = []; planWeek = null; clearInterval(gameTick);
     await supabaseClient.auth.signOut();
     window.currentUser = null; placesData = [];
     document.getElementById('appContainer').classList.add('hidden');
@@ -1174,8 +1222,10 @@ async function handlePlaceSubmit(e) {
     await logAction(`'${data.title}' durağını ${editId ? 'güncelledi' : 'ekledi'}.`);
     if (window.photosToRemove?.length) supabaseClient.storage.from(PHOTO_BUCKET).remove(window.photosToRemove);
     await loadPlaces();
+    const backToPlan = !editId && window.planAfterAdd, newId = res.data[0].id; window.planAfterAdd = null;
     populateCityDropdown(); setMainSection(data.section); closePlaceModal();
     showToast('✅ Kaydedildi!', 'success');
+    if (backToPlan) planReturn(newId);
 }
 
 function promptSecurityCheck(action, id) {
@@ -1320,8 +1370,11 @@ function parseGmaps(t) {
     if ((m = t.match(/^\s*(-?\d{1,2}\.\d+)\s*[,;\s]\s*(-?\d{1,3}\.\d+)\s*$/))) { la = +m[1]; ln = +m[2]; }
     else if ((m = t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/))) { la = +m[1]; ln = +m[2]; }
     else if ((m = t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/))) { la = +m[1]; ln = +m[2]; }
-    else if ((m = t.match(/[?&](?:q|ll|query|center|destination)=(-?\d+\.\d+)[,\s+]+(-?\d+\.\d+)/))) { la = +m[1]; ln = +m[2]; }
+    else if ((m = t.match(/[?&](?:q|ll|sll|coordinate|query|center|destination|daddr|saddr)=(-?\d+\.\d+)[,\s+]+(-?\d+\.\d+)/))) { la = +m[1]; ln = +m[2]; }
+    else if ((m = t.match(/place:location:latitude"\s+content="(-?\d+\.\d+)"[\s\S]{0,200}?place:location:longitude"\s+content="(-?\d+\.\d+)"/))) { la = +m[1]; ln = +m[2]; }
     if ((m = t.match(/\/maps\/place\/([^\/@?]+)/))) name = m[1].replace(/\+/g, ' ').trim();
+    if (!name && (m = t.match(/[?&]name=([^&#]+)/))) name = m[1].replace(/\+/g, ' ').trim();
+    if (!name && (m = t.match(/[?&]q=([^&#]+)/)) && !/^\s*-?\d/.test(m[1])) name = m[1].replace(/\+/g, ' ').trim();
     return la != null && Math.abs(la) <= 90 && Math.abs(ln) <= 180 ? { la, ln, name } : null;
 }
 async function importGmaps() {
@@ -1331,7 +1384,7 @@ async function importGmaps() {
     btn.disabled = true; btn.textContent = '...';
     try {
         let r = parseGmaps(url);
-        if (!r && /goo\.gl|g\.co\/|maps\.google|google\.[a-z.]+\/maps/i.test(url)) {
+        if (!r && /goo\.gl|g\.co\/|maps\.google|google\.[a-z.]+\/maps|maps\.apple\.com/i.test(url)) {
             // kısa link: yönlendirmeyi çözmeyi dene (ücretsiz CORS vekili, garanti değil)
             try {
                 const resp = await fetch('https://corsproxy.io/?url=' + encodeURIComponent(url));
@@ -1341,7 +1394,7 @@ async function importGmaps() {
                 if (r && !r.name) { const nm = html.match(/<meta[^>]+property="og:title"[^>]+content="([^"]+)"/); if (nm) r.name = nm[1].replace(/\s*[-·].*$/, '').trim(); }
             } catch (e) {}
         }
-        if (!r) { showToast('Linkten konum çıkmadı. Tarayıcıda linki açıp adres çubuğundaki UZUN linki yapıştır veya haritadan işaretle.', 'error', 7000); return; }
+        if (!r) { showToast('Linkten konum çıkmadı. Linki tarayıcıda açıp adres çubuğundaki UZUN linki yapıştır, veya haritadan işaretle.', 'error', 7000); return; }
         setPoint(r.la, r.ln);
         const t = document.getElementById('placeTitle');
         if (r.name && !t.value) t.value = r.name;
@@ -1350,7 +1403,7 @@ async function importGmaps() {
             const d = await rv.json(); fillAddress(d.address, d.display_name);
             if (!t.value && d.name) t.value = d.name;
         } catch (e) { showToast('Konum alındı; şehir/ilçeyi elle kontrol et.', 'info'); }
-        showToast('✅ Konum Google linkinden alındı.', 'success');
+        showToast('✅ Konum linkten alındı.', 'success');
     } finally { btn.disabled = false; btn.textContent = 'Getir'; }
 }
 function initPickMap() {
@@ -1455,6 +1508,7 @@ function startRealtime() {
         .on('postgres_changes', { event: '*', schema: 'public', table: 'places' }, scheduleRefresh)
         .on('postgres_changes', { event: '*', schema: 'public', table: 'ratings' }, scheduleRefresh)
         .on('postgres_changes', { event: '*', schema: 'public', table: 'games' }, onGameChange)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'plan_items' }, onPlanChange)
         .subscribe();
     const ch = supabaseClient.channel('online', { config: { presence: { key: window.currentUser.id } } });
     ch.on('presence', { event: 'sync' }, () => { presenceState = ch.presenceState(); renderOnlineList(); })
@@ -1628,7 +1682,7 @@ function renderReco() {
             ${x.t.opening_hours ? `<div class="text-[11px] text-slate-400">🕒 ${trHours(x.t.opening_hours)}</div>` : ''}
             <div class="grid grid-cols-2 gap-2 pt-1">
                 <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${x.la},${x.lo}" class="py-2 text-center bg-slate-800 text-slate-200 text-[11px] font-black rounded-xl">🧭 Yol Tarifi</a>
-                ${added ? '<div class="py-2 text-center text-emerald-400 text-[11px] font-black">✓ Listende</div>' : `<button onclick="addReco(${i})" class="py-2 bg-indigo-600 text-white text-[11px] font-black rounded-xl">➕ Listeme Ekle</button>`}
+                ${added ? '<div class="py-2 text-center text-emerald-400 text-[11px] font-black">✓ Listende</div>' : `<button onclick="addReco(${i})" class="py-2 bg-indigo-600 text-white text-[11px] font-black rounded-xl">📍 Listeme Ekle</button>`}
             </div></div>`;
     }).join('');
 }
@@ -1654,6 +1708,104 @@ async function addReco(i) {
     showToast('✅ Listene eklendi! Şehir/ilçe yanlışsa düzenleyebilirsin.', 'success');
 }
 
+
+// ===== HAFTALIK PLAN =====
+const DAYS_TR = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+const MON_TR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+const dKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const weekStartOf = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+let planWeek = null, planItems = [], planReady = true, planMode = 'view', planDraft = {};
+const pBody = h => { document.getElementById('planBody').innerHTML = h; };
+const planOpenNow = () => !document.getElementById('planModal').classList.contains('hidden');
+function openPlan() {
+    if (!planWeek) planWeek = weekStartOf(new Date());
+    planMode = 'view'; document.getElementById('planModal').classList.remove('hidden'); renderPlan(); loadPlan();
+}
+function closePlan() { document.getElementById('planModal').classList.add('hidden'); }
+async function loadPlan() {
+    const from = dKey(planWeek), to = dKey(addDays(planWeek, 6));
+    const { data, error } = await supabaseClient.from('plan_items').select('*').gte('plan_date', from).lte('plan_date', to).order('plan_date').order('time_text');
+    if (from !== dKey(planWeek)) return;
+    planReady = !error; planItems = data || [];
+    if (planOpenNow() && planMode === 'view') renderPlan();
+}
+function planShift(n) { planWeek = n === 0 ? weekStartOf(new Date()) : addDays(planWeek, 7 * n); planItems = []; renderPlan(); loadPlan(); }
+const planTitle = id => { const p = placesData.find(x => x.id === id); return p ? p : null; };
+function renderPlan() {
+    if (!planReady) { pBody('<div class="dice-title">🗓️ Haftalık Plan</div><div class="px-3 py-2 rounded-2xl border border-rose-600 bg-rose-950 text-rose-200 text-[12px] font-bold mt-3">Plan tablosu bulunamadı. Supabase SQL dosyasını (BÖLÜM 8) çalıştırmalısın.</div>'); return; }
+    const end = addDays(planWeek, 6), todayK = dKey(new Date());
+    const isThis = dKey(planWeek) === dKey(weekStartOf(new Date()));
+    let h = `<div class="dice-title">🗓️ Haftalık Plan</div>
+        <div class="pl-nav"><button class="act" onclick="planShift(-1)">‹</button><div><b>${planWeek.getDate()} ${MON_TR[planWeek.getMonth()]} – ${end.getDate()} ${MON_TR[end.getMonth()]}</b><small>${isThis ? 'Bu hafta' : '<a onclick="planShift(0)" style="color:#a5b4fc;text-decoration:underline">Bu haftaya dön</a>'} · ${planItems.length} plan</small></div><button class="act" onclick="planShift(1)">›</button></div>`;
+    for (let i = 0; i < 7; i++) {
+        const d = addDays(planWeek, i), k = dKey(d), list = planItems.filter(x => x.plan_date === k).sort((a, b) => (a.time_text || '99').localeCompare(b.time_text || '99'));
+        h += `<div class="pl-day ${i >= 5 ? 'we' : ''} ${k === todayK ? 'td' : ''}"><div class="pl-dh"><span>${DAYS_TR[i]} <small>${d.getDate()} ${MON_TR[d.getMonth()]}${i >= 5 ? ' · hafta sonu' : ''}${k === todayK ? ' · bugün' : ''}</small></span><button onclick="planAdd('${k}')">＋ Ekle</button></div>`;
+        h += list.length ? list.map(x => {
+            const p = planTitle(x.place_id);
+            return `<div class="pl-it ${x.done ? 'done' : ''}"><button onclick="planToggle('${x.id}')" aria-label="Tamamlandı">${x.done ? '✅' : '⬜'}</button>
+                <div class="pl-tx" onclick="planOpen('${x.place_id}')"><b>${p ? esc(p.title) : 'Silinmiş mekan'}</b><small>${x.time_text ? '🕒 ' + esc(x.time_text) + ' · ' : ''}${p ? esc(p.district || p.city || '') : ''}${x.note ? ' · ' + esc(x.note) : ''}</small></div>
+                <button onclick="planDel('${x.id}')" aria-label="Sil">🗑️</button></div>`;
+        }).join('') : '<div class="pl-empty">Plan yok</div>';
+        h += '</div>';
+    }
+    pBody(h);
+}
+function planAdd(dateKey) {
+    planDraft = { date: dateKey, place: null, time: '', note: '', q: '' }; planMode = 'add'; renderPlanForm();
+}
+function planPlaceList() {
+    const q = (planDraft.q || '').toLocaleLowerCase('tr'), rank = p => p.status === 'GIDILMELI' ? 0 : 1;
+    const list = placesData.filter(p => !q || (p.title + ' ' + (p.district || '') + ' ' + (p.city || '') + ' ' + (p.category || '')).toLocaleLowerCase('tr').includes(q))
+        .sort((a, b) => rank(a) - rank(b) || (a.title || '').localeCompare(b.title || '', 'tr')).slice(0, 40);
+    return list.length ? list.map(p => `<button type="button" class="pl-pick ${planDraft.place === p.id ? 'on' : ''}" onclick="planPick('${p.id}')"><span>${p.status === 'GITTIM' ? '🟢' : '📌'}</span><div><b>${esc(p.title)}</b><small>${esc(p.district || '')}${p.district && p.city ? ', ' : ''}${esc(p.city || '')} · ${esc(p.category || '')}</small></div></button>`).join('')
+        : '<div class="pl-empty">Listende böyle bir mekan yok.</div>';
+}
+function renderPlanForm() {
+    const days = Array.from({ length: 7 }, (_, i) => { const d = addDays(planWeek, i); return `<option value="${dKey(d)}" ${dKey(d) === planDraft.date ? 'selected' : ''}>${DAYS_TR[i]} ${d.getDate()} ${MON_TR[d.getMonth()]}</option>`; }).join('');
+    pBody(`<div class="dice-title">🗓️ Plana Ekle</div>
+        <label class="glabel">Gün</label><select class="field" onchange="planDraft.date=this.value">${days}</select>
+        <label class="glabel">Mekan (listenden seç)</label>
+        <input type="search" class="field" autocomplete="off" name="plan-arama" placeholder="Mekan ara..." value="${esc(planDraft.q || '')}" oninput="planDraft.q=this.value;document.getElementById('planList').innerHTML=planPlaceList()">
+        <div id="planList" class="pl-list">${planPlaceList()}</div>
+        <button type="button" class="act amber" style="width:100%;margin-top:8px" onclick="planAddNew()">📍 Listede yok mu? Önce mekanı ekle</button>
+        <div class="grid grid-cols-2 gap-2"><div><label class="glabel">Saat (isteğe bağlı)</label><input type="time" class="field" value="${esc(planDraft.time || '')}" oninput="planDraft.time=this.value"></div>
+        <div><label class="glabel">Not</label><input type="text" class="field" maxlength="80" placeholder="Örn: erken gidelim" value="${esc(planDraft.note || '')}" oninput="planDraft.note=this.value"></div></div>
+        <button class="act main" style="width:100%;margin-top:12px" onclick="planSave()">💾 Plana Kaydet</button>
+        <button class="act" style="width:100%;margin-top:8px" onclick="planMode='view';renderPlan()">← Geri</button>`);
+}
+function planPick(id) { planDraft.place = id; document.getElementById('planList').innerHTML = planPlaceList(); }
+function planAddNew() {
+    if (!canAdd()) { showToast('🚫 Yeni mekan ekleme yetkin yok. Yöneticiden iste.', 'error'); return; }
+    closePlan(); openAddPlaceModal(); window.planAfterAdd = true;
+}
+function planReturn(newId) {
+    planDraft.place = newId; planMode = 'add'; document.getElementById('planModal').classList.remove('hidden'); renderPlanForm();
+}
+async function planSave() {
+    if (!planDraft.place) { showToast('Önce listeden bir mekan seç. Listede yoksa "Önce mekanı ekle"ye bas.', 'error', 5000); return; }
+    const { error } = await supabaseClient.from('plan_items').insert({ plan_date: planDraft.date, place_id: planDraft.place, time_text: planDraft.time || '', note: (planDraft.note || '').trim(), created_by_name: window.currentUser.username });
+    if (error) { showToast('❌ Plana eklenemedi: ' + error.message, 'error'); return; }
+    showToast('🗓️ Plana eklendi!', 'success'); planMode = 'view'; renderPlan(); loadPlan();
+}
+async function planToggle(id) {
+    const x = planItems.find(i => i.id === id); if (!x) return;
+    x.done = !x.done; renderPlan();
+    const { error } = await supabaseClient.from('plan_items').update({ done: x.done }).eq('id', id);
+    if (error) { showToast('❌ ' + error.message, 'error'); loadPlan(); }
+}
+async function planDel(id) {
+    if (!confirm('Bu planı silmek istiyor musun?')) return;
+    planItems = planItems.filter(i => i.id !== id); renderPlan();
+    const { error } = await supabaseClient.from('plan_items').delete().eq('id', id);
+    if (error) { showToast('❌ ' + error.message, 'error'); loadPlan(); }
+}
+function planOpen(placeId) { if (!planTitle(placeId)) return; closePlan(); openPlaceDetail(placeId); }
+function onPlanChange(p) {
+    const n = p.new || {};
+    if (p.eventType === 'INSERT' && n.created_by && n.created_by !== uid()) { const pl = planTitle(n.place_id); showToast(`🗓️ ${n.created_by_name || 'Biri'} plana ekledi: ${pl ? pl.title : 'bir mekan'}`, 'info', 5000); }
+    if (planOpenNow() && planMode === 'view') loadPlan();
+}
 
 // ===== YENİ ARAYÜZ: sekmeler, filtreler, kartlar, alt menü =====
 function setMainSection(sec) {
@@ -1718,7 +1870,7 @@ function renderPlaces() {
         && (!q || has(p.title) || has(p.district) || has(p.city)));
     document.getElementById('placeCounterBadge').innerText = `${f.length} Durak`;
     document.getElementById('listView').innerHTML = f.length ? f.map(placeCard).join('') : `<div class="pempty"><div style="font-size:42px">📍</div><p>Kayıtlı mekan bulunamadı.</p>
-        <button onclick="openAddPlaceModal()">➕ Yeni Durak Ekle</button>${q ? `<button onclick="openReco(window.searchQuery)" style="background:linear-gradient(145deg,#fbbf24,#d97706)">💡 "${esc(q)}" için öneriler</button>` : ''}</div>`;
+        <button onclick="openAddPlaceModal()">📍 Yeni Durak Ekle</button>${q ? `<button onclick="openReco(window.searchQuery)" style="background:linear-gradient(145deg,#fbbf24,#d97706)">💡 "${esc(q)}" için öneriler</button>` : ''}</div>`;
 }
 
 // ----- Vikipedi özeti (ücretsiz) -----
@@ -1821,7 +1973,7 @@ function diceShow(added) {
                 <span style="font-size:22px">📍</span><span>Yol tarifini aç<small>${x.km.toFixed(1)} km uzakta${addr ? ' · ' + esc(addr) : ''}</small></span></a>
         </div>
         <div class="row2"><button class="act amber" onclick="diceRoll(diceLast.sec, diceLast.kw)">🎲 Başka Yer</button>
-        ${added ? '<div class="act" style="color:#6ee7b7">✓ Listende</div>' : '<button class="act main" onclick="diceAdd()">➕ Listeme Ekle</button>'}</div>
+        ${added ? '<div class="act" style="color:#6ee7b7">✓ Listende</div>' : '<button class="act main" onclick="diceAdd()">📍 Listeme Ekle</button>'}</div>
         <button class="act" style="width:100%;margin-top:8px" onclick="diceStep2(diceLast.sec)">← Seçimlere dön</button>
         <p class="text-[10px] text-slate-500 mt-3">Ücretsiz harita verisi kullanılır; bilinen yerler öne alınır. Puan bilgisi yoktur.</p>`);
 }
@@ -1856,7 +2008,7 @@ function closeTheme() { document.getElementById('themeModal').classList.add('hid
 try { applyTheme(localStorage.getItem('gg_theme') || 'gece'); } catch (e) { applyTheme('gece'); }
 
 // ===== OYUNLAR: Satranç, XOX, Amiral Battı (davetli, anlık) =====
-const GAME_META = { chess: ['♟️', 'Satranç'], xox: ['❌', 'XOX'], battleship: ['🚢', 'Amiral Battı'] };
+const GAME_META = { chess: ['♟️', 'Satranç'], xox: ['❌', 'XOX'], battleship: ['🚢', 'Amiral Battı'], backgammon: ['🎲', 'Tavla'] };
 const BS_FLEET = { 6: [3, 2, 2], 8: [4, 3, 3, 2], 10: [5, 4, 3, 3, 2] };
 const CH_SYM = { p: '♟', n: '♞', b: '♝', r: '♜', q: '♛', k: '♚' };
 let gamesList = [], playersList = [], curGameId = null, gameTick = null, chessSel = null, bsDraft = {}, gamesReady = true, gReload = null;
@@ -1893,8 +2045,8 @@ function openGames() {
 }
 function closeGames() { clearInterval(gameTick); document.getElementById('gamesModal').classList.add('hidden'); }
 function renderGamesView() { if (curGameId && curGame()) renderGame(); else { curGameId = null; renderLobby(); } }
-function backToLobby() { curGameId = null; chessSel = null; renderLobby(); }
-function openGame(id) { curGameId = id; chessSel = null; renderGame(); }
+function backToLobby() { curGameId = null; chessSel = null; bgSel = null; renderLobby(); }
+function openGame(id) { curGameId = id; chessSel = null; bgSel = null; renderGame(); }
 
 function renderLobby() {
     clearInterval(gameTick);
@@ -1904,7 +2056,7 @@ function renderLobby() {
     const wins = fin.filter(g => g.winner === uid()).length, loss = fin.filter(g => g.winner && g.winner !== uid()).length;
     const card = (g, right, click) => `<div class="gcard" ${click ? `onclick="openGame('${g.id}')" style="cursor:pointer"` : ''}><span class="gi">${GAME_META[g.type][0]}</span><div class="gt">${GAME_META[g.type][1]} · ${esc(gOppName(g))}<small>${right.sub}</small></div>${right.btn || ''}</div>`;
     gBody(`<div class="dice-title">🎮 Oyunlar</div><div class="dice-sub">Skorun: 🏆 ${wins} galibiyet · ${loss} mağlubiyet</div>
-        <button class="act main" style="width:100%;margin-top:14px" onclick="openNewGame()">➕ Yeni Oyun Kur</button>
+        <button class="act main" style="width:100%;margin-top:14px" onclick="openNewGame()">🎮 Yeni Oyun Kur</button>
         ${inv.length ? '<div class="gsec">📩 DAVETLER</div>' + inv.map(g => card(g, { sub: `${esc(g.p1_name)} davet etti`, btn: `<button class="act main" style="height:38px" onclick="acceptGame('${g.id}')">Kabul</button><button class="act danger" style="height:38px;min-width:38px;padding:0 10px" onclick="delGame('${g.id}')">✕</button>` })).join('') : ''}
         ${act.length ? '<div class="gsec">▶️ DEVAM EDENLER</div>' + act.map(g => card(g, { sub: g.turn === uid() ? '🔴 Sıra sende' : '⏳ Rakipte' }, true)).join('') : ''}
         ${sent.length ? '<div class="gsec">⌛ CEVAP BEKLENENLER</div>' + sent.map(g => card(g, { sub: 'Davet gönderildi', btn: `<button class="act" style="height:38px;min-width:38px;padding:0 10px" onclick="delGame('${g.id}')">İptal</button>` })).join('') : ''}
@@ -1917,8 +2069,8 @@ async function openNewGame() {
     if (error) { showToast('❌ Oyuncular alınamadı. SQL (BÖLÜM 6) çalıştırıldı mı?', 'error'); return; }
     playersList = data || [];
     if (!playersList.length) { showToast('Davet edebileceğin onaylı kullanıcı yok.', 'info'); return; }
-    gBody(`<div class="dice-title">➕ Yeni Oyun</div>
-        <label class="glabel">Oyun</label><select id="ngType" class="field" onchange="onNgType()"><option value="chess">♟️ Satranç</option><option value="xox">❌ XOX</option><option value="battleship">🚢 Amiral Battı</option></select>
+    gBody(`<div class="dice-title">🎮 Yeni Oyun</div>
+        <label class="glabel">Oyun</label><select id="ngType" class="field" onchange="onNgType()"><option value="chess">♟️ Satranç</option><option value="xox">❌ XOX</option><option value="battleship">🚢 Amiral Battı</option><option value="backgammon">🎲 Tavla</option></select>
         <label class="glabel">Rakip</label><select id="ngOpp" class="field">${playersList.map(p => `<option value="${p.id}">${esc(p.display_name)}</option>`).join('')}</select>
         <label class="glabel">Hamle süresi (sen belirlersin)</label><select id="ngTime" class="field"><option value="0">Sınırsız</option><option value="30">30 saniye</option><option value="60">1 dakika</option><option value="120">2 dakika</option><option value="300">5 dakika</option></select>
         <div id="ngChess"><label class="glabel">Rengin</label><select id="ngColor" class="field"><option value="w">Beyaz (ilk sen oynarsın)</option><option value="b">Siyah</option><option value="r">Rastgele</option></select></div>
@@ -1944,6 +2096,7 @@ async function createGame() {
         const c = v('ngColor'), white = c === 'b' ? opp : c === 'r' ? (Math.random() < .5 ? uid() : opp) : uid();
         state = { fen: new Chess().fen(), white, last: null }; turn = white;
     } else if (type === 'xox') state = { board: Array(9).fill('') };
+    else if (type === 'backgammon') { state = { pts: BG_INIT(), bar: [0, 0], off: [0, 0], dice: [], rolled: false, lastRoll: null }; turn = Math.random() < .5 ? uid() : opp; }
     else { Object.assign(settings, { size: +v('ngSize'), shots: +v('ngShots'), extra: v('ngExtra') === '1' }); state = { phase: 'place' }; turn = null; }
     const { error } = await supabaseClient.from('games').insert({ type, p2: opp, p1_name: window.currentUser.username, p2_name: oppName, settings, state, turn });
     if (error) { showToast('❌ Oyun kurulamadı: ' + error.message, 'error'); return; }
@@ -1977,7 +2130,7 @@ function renderGame() {
     if (g.status === 'finished') status = (g.winner ? (g.winner === uid() ? '🏆 Kazandın!' : `😔 ${esc(gOppName(g))} kazandı`) : '🤝 Berabere') + (g.result ? ` · ${esc(g.result)}` : '');
     else if (g.type === 'battleship' && g.state.phase === 'place') status = mineS && mineS.ready ? '⏳ Rakip hazırlanıyor...' : '🚢 Filonu yerleştir';
     else status = myTurn ? '🔴 Sıra sende' : `⏳ ${esc(gOppName(g))} oynuyor`;
-    const body = g.type === 'chess' ? renderChess(g, myTurn) : g.type === 'xox' ? renderXox(g, myTurn) : renderBs(g, myTurn);
+    const body = g.type === 'chess' ? renderChess(g, myTurn) : g.type === 'xox' ? renderXox(g, myTurn) : g.type === 'backgammon' ? renderBg(g, myTurn) : renderBs(g, myTurn);
     gBody(`<div class="flex items-center justify-between"><button class="act" style="height:40px" onclick="backToLobby()">←</button>
         <div style="text-align:center"><div class="dice-title" style="font-size:17px">${ic} ${name}</div><div class="dice-sub">${esc(g.p1_name)} vs ${esc(g.p2_name)}</div></div><div style="width:44px"></div></div>
         <div class="dice-sub" style="text-align:center;margin-top:12px;font-size:14px;font-weight:800;color:#e2e8f0">${status}</div>
@@ -2040,6 +2193,114 @@ function xoxTap(i) {
     if (xoxWin(b)) Object.assign(upd, { status: 'finished', winner: uid(), result: 'Üçleme', turn: null });
     else if (b.every(Boolean)) Object.assign(upd, { status: 'finished', winner: null, result: 'Berabere', turn: null });
     sendMove(g, upd);
+}
+
+// ----- Tavla (standart: vurma, bar, toplama) -----
+const BG_INIT = () => { const a = Array(24).fill(0); a[23] = 2; a[12] = 5; a[7] = 3; a[5] = 5; a[0] = -2; a[11] = -5; a[16] = -3; a[18] = -5; return a; };
+let bgSel = null;
+const bgSide = g => g.p1 === uid() ? 0 : 1;
+const bgRm = (ds, v) => { const a = ds.slice(), i = a.indexOf(v); if (i >= 0) a.splice(i, 1); return a; };
+function bgMoves(st, s, dice) {
+    const sg = s ? -1 : 1, d = s ? 1 : -1, out = [], uniq = [...new Set(dice)];
+    if (st.bar[s] > 0) {
+        uniq.forEach(v => { const e = s ? v - 1 : 24 - v; if (st.pts[e] * sg > -2) out.push({ from: 'bar', to: e, die: v }); });
+        return out;
+    }
+    let outside = 0;
+    for (let i = 0; i < 24; i++) if (st.pts[i] * sg > 0 && !(s ? i >= 18 : i <= 5)) outside++;
+    for (let i = 0; i < 24; i++) {
+        if (st.pts[i] * sg <= 0) continue;
+        for (const v of uniq) {
+            const t = i + d * v;
+            if (t >= 0 && t <= 23) { if (st.pts[t] * sg > -2) out.push({ from: i, to: t, die: v }); }
+            else if (outside === 0) {
+                const pip = s ? 24 - i : i + 1;
+                if (v === pip) out.push({ from: i, to: 'off', die: v });
+                else if (v > pip) {
+                    let farther = false;
+                    for (let j = 0; j < 24; j++) if (st.pts[j] * sg > 0 && (s ? j < i : j > i)) { farther = true; break; }
+                    if (!farther) out.push({ from: i, to: 'off', die: v });
+                }
+            }
+        }
+    }
+    return out;
+}
+function bgApply(st, s, m) {
+    const n = { pts: st.pts.slice(), bar: st.bar.slice(), off: st.off.slice(), dice: st.dice.slice() }, sg = s ? -1 : 1;
+    if (m.from === 'bar') n.bar[s]--; else n.pts[m.from] -= sg;
+    if (m.to === 'off') n.off[s]++;
+    else { if (n.pts[m.to] * sg === -1) { n.pts[m.to] = 0; n.bar[1 - s]++; } n.pts[m.to] += sg; }
+    return n;
+}
+function bgLegal(st, s) {
+    const ds = st.dice; if (!ds || !ds.length) return [];
+    const all = bgMoves(st, s, ds); if (!all.length) return [];
+    const depth = (x, d) => {
+        const ms = bgMoves(x, s, d); if (!ms.length) return 0;
+        let b = 0;
+        for (const m of ms) { b = Math.max(b, 1 + depth(bgApply(x, s, m), bgRm(d, m.die))); if (b === d.length) break; }
+        return b;
+    };
+    const full = depth(st, ds);
+    let res = all.filter(m => 1 + depth(bgApply(st, s, m), bgRm(ds, m.die)) === full);
+    if (full === 1 && ds.length === 2 && ds[0] !== ds[1]) { const hi = Math.max(...ds); if (res.some(m => m.die === hi)) res = res.filter(m => m.die === hi); }
+    return res;
+}
+function bgRoll() {
+    const g = curGame(); if (!g || g.status !== 'active' || g.turn !== uid() || g.state.rolled) return;
+    const a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6);
+    const dice = a === b ? [a, a, a, a] : [a, b].sort((x, y) => y - x);
+    const st = { ...g.state, dice, rolled: true, lastRoll: [a, b], note: '' };
+    if (!bgLegal(st, bgSide(g)).length) {
+        showToast(`🎲 ${a}-${b}: oynanacak hamle yok, sıra rakibe geçti.`, 'info', 4000);
+        sendMove(g, { state: { ...st, dice: [], rolled: false, note: 'Oynanacak hamle yoktu' }, turn: gOpp(g) }); return;
+    }
+    bgSel = null; sendMove(g, { state: st });
+}
+function bgTap(pt) {
+    const g = curGame(); if (!g || g.status !== 'active' || g.turn !== uid() || !g.state.rolled) return;
+    const s = bgSide(g), legal = bgLegal(g.state, s);
+    if (bgSel !== null) {
+        const c = legal.filter(m => m.from === bgSel && m.to === pt).sort((x, y) => x.die - y.die)[0];
+        if (c) { bgSel = null; bgDo(g, s, c); return; }
+    }
+    bgSel = legal.some(m => m.from === pt) ? pt : null; renderGame();
+}
+function bgDo(g, s, m) {
+    const st = bgApply(g.state, s, m);
+    st.dice = bgRm(g.state.dice, m.die); st.rolled = true; st.lastRoll = g.state.lastRoll; st.note = ''; st.last = { from: m.from, to: m.to };
+    const upd = { state: st };
+    if (st.off[s] === 15) Object.assign(upd, { status: 'finished', winner: uid(), result: st.off[1 - s] === 0 ? 'Mars (2 puan)' : 'Normal galibiyet', turn: null });
+    else if (!st.dice.length || !bgLegal(st, s).length) { st.dice = []; st.rolled = false; upd.turn = gOpp(g); }
+    sendMove(g, upd);
+}
+function renderBg(g, myTurn) {
+    const s = bgSide(g), st = g.state, act = g.status === 'active';
+    if (!myTurn) bgSel = null;
+    const legal = (myTurn && st.rolled) ? bgLegal(st, s) : [];
+    if (legal.length && st.bar[s] > 0) bgSel = 'bar';
+    const src = new Set(legal.map(m => m.from)), tg = new Set(bgSel !== null ? legal.filter(m => m.from === bgSel).map(m => m.to) : []);
+    const rg = (a, b) => { const r = []; if (a <= b) for (let i = a; i <= b; i++) r.push(i); else for (let i = a; i >= b; i--) r.push(i); return r; };
+    const top = s ? rg(11, 0) : rg(12, 23), bot = s ? rg(12, 23) : rg(11, 0);
+    const pt = (i, isTop, k) => {
+        const n = Math.abs(st.pts[i]), col = st.pts[i] > 0 ? 'w' : 'b'; let ck = '';
+        for (let j = 0; j < Math.min(n, 5); j++) ck += `<u class="bg-ck ${col}">${j === 4 && n > 5 ? n : ''}</u>`;
+        const cls = ['bg-pt', isTop ? 'top' : 'bot', k % 2 ? 'alt' : '', bgSel === i ? 'sel' : '', src.has(i) && bgSel !== i ? 'src' : '', tg.has(i) ? 'tg' : '', st.last && st.last.to === i ? 'lm' : ''].join(' ');
+        return `<button class="${cls}" onclick="bgTap(${i})">${ck}</button>`;
+    };
+    const faces = '⚀⚁⚂⚃⚄⚅';
+    let dice;
+    if (act && myTurn && !st.rolled) dice = '<button class="act main" style="width:100%" onclick="bgRoll()">🎲 Zarı At</button>';
+    else if (st.rolled) dice = `<div class="bg-dice">${st.dice.map(v => `<span>${faces[v - 1]}</span>`).join('') || '—'}</div><div class="dice-sub" style="text-align:center">Atılan zar: ${st.lastRoll ? st.lastRoll.join(' - ') : ''}</div>`;
+    else dice = `<div class="dice-sub" style="text-align:center">${st.lastRoll ? 'Son zar: ' + st.lastRoll.join(' - ') + (st.note ? ' · ' + esc(st.note) : '') : 'Zar bekleniyor'}</div>`;
+    const barBtn = `<button class="bg-bar ${st.bar[s] > 0 && src.has('bar') ? 'src' : ''} ${bgSel === 'bar' ? 'sel' : ''}" onclick="bgTap('bar')">Bar: ⚪ ${st.bar[0]} · ⚫ ${st.bar[1]}</button>`;
+    const offBtn = `<button class="bg-bar ${tg.has('off') ? 'tg' : ''}" onclick="bgTap('off')">📥 Topla · ⚪ ${st.off[0]}/15 · ⚫ ${st.off[1]}/15</button>`;
+    return `<div class="bg-top">${dice}</div>
+        <div class="bg-board"><div class="bg-row">${top.map((i, k) => pt(i, true, k)).join('')}</div>
+        <div class="bg-mid">${barBtn}${offBtn}</div>
+        <div class="bg-row">${bot.map((i, k) => pt(i, false, k)).join('')}</div></div>
+        <div class="dice-sub" style="text-align:center">Sen: ${s ? '⚫ Siyah' : '⚪ Beyaz'} · evin sağ altta, hamleler saat yönünün tersine</div>`;
 }
 
 // ----- Amiral Battı -----
@@ -2184,6 +2445,7 @@ async function removePushSub() {
             <div class="min-w-0"><div class="mname" id="menuUser">—</div><div class="mrole" id="menuRole"></div></div>
             <button class="mclose" onclick="closeMore()" aria-label="Kapat">✕</button>
         </div>
+        <button class="mplan" onclick="closeMore();openPlan()"><span>🗓️</span><div><b>Haftalık Plan</b><small>Hafta sonu gelmeden planla</small></div><i>›</i></button>
         <div class="mlabel">Keşfet & Eğlen</div>
         <div class="mgrid">
             <button class="mtile" onclick="closeMore();openReco('')"><span>💡</span>Tavsiye<br>Keşfet</button>
@@ -2192,7 +2454,7 @@ async function removePushSub() {
         </div>
         <div class="mlabel">Liste</div>
         <div class="mgrid">
-            <button class="mtile" onclick="closeMore();openAddPlaceModal()"><span>➕</span>Mekan<br>Ekle</button>
+            <button class="mtile" onclick="closeMore();openAddPlaceModal()"><span>📍</span>Mekan<br>Ekle</button>
             <button class="mtile" onclick="closeMore();shareViaWhatsApp()"><span>💬</span>Listeyi<br>Paylaş</button>
             <button class="mtile" onclick="closeMore();setViewMode('map')"><span>🗺️</span>Haritada<br>Gör</button>
         </div>
@@ -2205,6 +2467,8 @@ async function removePushSub() {
         <button class="mlogout" onclick="closeMore();handleLogout()">🚪 Çıkış Yap</button>
     </div>
 </div>
+<div id="planModal" class="dice-wrap hidden"><div class="dice-sheet" style="text-align:left"><div id="planBody"></div>
+    <button class="act" style="width:100%;margin-top:12px;background:transparent;color:#64748b" onclick="closePlan()">Kapat</button></div></div>
 <div id="diceModal" class="dice-wrap hidden" onclick="if(event.target===this)closeDice()">
     <div class="dice-sheet"><div id="diceBody"></div>
         <button class="act" style="width:100%;margin-top:12px;background:transparent;color:#64748b" onclick="closeDice()">Kapat</button></div>
