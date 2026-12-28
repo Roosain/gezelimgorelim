@@ -214,6 +214,26 @@
             .seg button { font-size: 13px !important; }
             .hscroll, #listView, #mapView { padding-left: 12px; padding-right: 12px; }
         }
+    
+        /* ===== TEMALAR (arka plan + vurgu rengi) ===== */
+        @keyframes floaty { 0% { transform: translateY(105vh) rotate(0); opacity: 0; } 10% { opacity: .5; } 90% { opacity: .5; } 100% { transform: translateY(-15vh) rotate(25deg); opacity: 0; } }
+        #themeFx { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+        #themeFx i { position: absolute; bottom: 0; font-style: normal; animation: floaty linear infinite; }
+        #appContainer > * { position: relative; z-index: 1; }
+        .bottom-nav { position: fixed !important; }
+        .app-header { position: sticky !important; }
+        body[data-theme="pembe"] { background: radial-gradient(800px 500px at 0% -5%, rgba(244,114,182,.28), transparent 60%), radial-gradient(700px 480px at 100% 0%, rgba(216,180,254,.22), transparent 60%), #1a0b1c !important; }
+        body[data-theme="unicorn"] { background: radial-gradient(800px 500px at 0% -5%, rgba(244,114,182,.30), transparent 60%), radial-gradient(800px 500px at 100% 20%, rgba(139,92,246,.28), transparent 60%), radial-gradient(700px 500px at 50% 110%, rgba(56,189,248,.22), transparent 60%), #160d24 !important; }
+        body[data-theme="duz"] { background: #0b1020 !important; }
+        body[data-theme="pembe"] .app-header, body[data-theme="unicorn"] .app-header { background: rgba(36,12,40,.78); border-bottom-color: rgba(244,114,182,.2); }
+        body[data-theme="pembe"] .pill.on, body[data-theme="pembe"] .seg button.on, body[data-theme="pembe"] .act.main,
+        body[data-theme="unicorn"] .pill.on, body[data-theme="unicorn"] .seg button.on, body[data-theme="unicorn"] .act.main { background: linear-gradient(135deg,#f472b6,#a855f7) !important; border-bottom-color: #7e22ce !important; box-shadow: 0 8px 18px rgba(217,70,239,.35) !important; }
+        body[data-theme="pembe"] .nav-dice, body[data-theme="unicorn"] .nav-dice { background: linear-gradient(to top right,#ec4899,#a855f7,#38bdf8) !important; border-bottom-color: #7e22ce !important; }
+        body[data-theme="pembe"] .nav-item.on, body[data-theme="unicorn"] .nav-item.on { color: #f9a8d4; }
+        body[data-theme="pembe"] .pcard, body[data-theme="unicorn"] .pcard { border-color: rgba(244,114,182,.22); background: rgba(40,16,48,.85); }
+        .tbtn { padding: 14px 6px; border-radius: 18px; font-size: 12px !important; font-weight: 800; color: #e2e8f0; background: #1e293b; border: 2px solid transparent; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .tbtn span { font-size: 26px; }
+        .tbtn.on { border-color: #a5b4fc; background: #312e81; }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
@@ -341,6 +361,7 @@
     <!-- =================================================================== -->
     <!-- 2. MAIN APP DASHBOARD                                               -->
     <!-- =================================================================== -->
+    <div id="themeFx"></div>
     <div id="appContainer" class="hidden min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
         <header class="app-header">
             <div class="flex items-center justify-between gap-3">
@@ -1670,6 +1691,30 @@ async function diceAdd() { recoResults = [diceCur]; await addReco(0); if (places
 
 // iOS'ta iki parmakla sayfa yakınlaştırmayı engelle (harita kendi dokunuşlarını yönetir)
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
+
+// ===== TEMA: arka plan simgeleri ve renkler (cihaza kaydedilir) =====
+const THEMES = {
+    gece: { n: 'Gece', e: '🌙', icons: [] },
+    duz: { n: 'Düz Koyu', e: '⬛', icons: [] },
+    pembe: { n: 'Pembe', e: '🌸', icons: [] },
+    unicorn: { n: 'Unicorn', e: '🦄', icons: ['🦄', '🌈', '✨', '⭐', '☁️', '💖'] },
+    kalp: { n: 'Kalpler', e: '💖', icons: ['💖', '💕', '💗', '💞', '🌸'] },
+    cicek: { n: 'Çiçekler', e: '🌷', icons: ['🌷', '🌸', '🌼', '🦋', '🌺'] },
+    yildiz: { n: 'Yıldızlar', e: '✨', icons: ['✨', '⭐', '🌟', '🌙', '💫'] }
+};
+const THEME_BASE = { kalp: 'pembe', cicek: 'pembe', yildiz: 'gece' };
+function applyTheme(k) {
+    if (!THEMES[k]) k = 'gece';
+    document.body.dataset.theme = THEME_BASE[k] || k;
+    const fx = document.getElementById('themeFx'), ic = THEMES[k].icons;
+    fx.innerHTML = ic.length ? Array.from({ length: 14 }, (_, i) => `<i style="left:${Math.round(Math.random() * 94)}%;font-size:${16 + Math.round(Math.random() * 20)}px;animation-duration:${14 + Math.round(Math.random() * 16)}s;animation-delay:-${Math.round(Math.random() * 25)}s">${ic[i % ic.length]}</i>`).join('') : '';
+    try { localStorage.setItem('gg_theme', k); } catch (e) {}
+    const g = document.getElementById('themeGrid');
+    if (g) g.innerHTML = Object.entries(THEMES).map(([id, t]) => `<button class="tbtn ${id === k ? 'on' : ''}" onclick="applyTheme('${id}')"><span>${t.e}</span>${t.n}</button>`).join('');
+}
+function openTheme() { applyTheme(localStorage.getItem('gg_theme') || 'gece'); document.getElementById('themeModal').classList.remove('hidden'); }
+function closeTheme() { document.getElementById('themeModal').classList.add('hidden'); }
+try { applyTheme(localStorage.getItem('gg_theme') || 'gece'); } catch (e) { applyTheme('gece'); }
 </script>
 <div id="detailModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-end sm:items-center justify-center p-3">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-3xl p-5 shadow-2xl space-y-3">
@@ -1695,6 +1740,7 @@ async function diceAdd() { recoResults = [diceCur]; await addReco(0); if (places
 <div id="moreSheet" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-end sm:items-center justify-center p-3" onclick="if(event.target===this)closeMore()">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-3xl p-4 shadow-2xl space-y-2">
         <button class="act main w-full" style="width:100%" onclick="closeMore();shareViaWhatsApp()">💬 Ortak Listeyi Paylaş</button>
+        <button class="act w-full" style="width:100%" onclick="closeMore();openTheme()">🎨 Tema & Arka Plan</button>
         <button class="act w-full" style="width:100%" onclick="closeMore();openReco('')">💡 Tavsiye Keşfet</button>
         <button class="act w-full" style="width:100%" onclick="closeMore();triggerRandomPlacePicker()">🎯 Listemden Rastgele Seç</button>
         <button id="adminPanelBtn" class="hidden act w-full" style="width:100%" onclick="closeMore();openAdminModal()">👑 Yönetim Paneli</button>
@@ -1705,6 +1751,14 @@ async function diceAdd() { recoResults = [diceCur]; await addReco(0); if (places
 <div id="diceModal" class="dice-wrap hidden" onclick="if(event.target===this)closeDice()">
     <div class="dice-sheet"><div id="diceBody"></div>
         <button class="act" style="width:100%;margin-top:12px;background:transparent;color:#64748b" onclick="closeDice()">Kapat</button></div>
+</div>
+<div id="themeModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-end sm:items-center justify-center p-3" onclick="if(event.target===this)closeTheme()">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-3">
+        <h3 class="text-base font-black text-white">🎨 Tema & Arka Plan</h3>
+        <p class="text-[11px] text-slate-400">Seçim sadece bu cihazda, senin için geçerli olur.</p>
+        <div id="themeGrid" class="grid grid-cols-3 gap-2"></div>
+        <button class="act w-full" style="width:100%" onclick="closeTheme()">Kapat</button>
+    </div>
 </div>
 </body>
 </html>
