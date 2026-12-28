@@ -302,6 +302,20 @@
         .mtile.adm { color: #fde68a; background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.3); }
         .mbadge { position: absolute; top: 6px; right: 8px; padding: 1px 7px; border-radius: 99px; font-size: 11px !important; color: #fff; background: #f43f5e; }
         .mlogout { width: 100%; margin-top: 14px; height: 46px; border-radius: 16px; font-weight: 800; color: #fda4af; background: rgba(244,63,94,.1); border: 1px solid rgba(244,63,94,.25); }
+
+        /* ===== v4: form alanları okunaklı (koyu zemin, açık yazı) ===== */
+        select, input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea { color-scheme: dark; }
+        select.field, .field, .dice-sheet select, .msheet select, #placeModal select, #recoRadius, .sel {
+            -webkit-appearance: none; appearance: none; color: #f1f5f9 !important; -webkit-text-fill-color: #f1f5f9;
+            background-color: #111a2e !important; border: 1px solid rgba(255,255,255,.14); opacity: 1;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px !important;
+        }
+        select.field, .field { height: 48px; padding-left: 14px; border-radius: 16px; width: 100%; font-weight: 700; }
+        select option, select optgroup { background-color: #0f172a; color: #f1f5f9; }
+        .glabel { color: #cbd5e1; }
+        input.field, textarea.field { background-color: #111a2e !important; color: #f1f5f9 !important; -webkit-text-fill-color: #f1f5f9; }
+        input::placeholder, textarea::placeholder { color: #64748b; opacity: 1; }
 </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
