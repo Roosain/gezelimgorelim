@@ -7,6 +7,11 @@
 
     <!-- PWA / Web App Meta Tags -->
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Gezelim">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <link rel="icon" type="image/png" href="icon-192.png">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0f172a">
 
@@ -25,6 +30,7 @@
         }
     </script>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -234,6 +240,33 @@
         .tbtn { padding: 14px 6px; border-radius: 18px; font-size: 12px !important; font-weight: 800; color: #e2e8f0; background: #1e293b; border: 2px solid transparent; display: flex; flex-direction: column; align-items: center; gap: 4px; }
         .tbtn span { font-size: 26px; }
         .tbtn.on { border-color: #a5b4fc; background: #312e81; }
+    
+        /* ===== OYUNLAR ===== */
+        .nav-item.dot { position: relative; }
+        .nav-item.dot::after { content: ''; position: absolute; top: 8px; right: calc(50% - 20px); width: 9px; height: 9px; border-radius: 50%; background: #f43f5e; }
+        .gcard { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 18px; background: #0f172a; border: 1px solid #1e293b; margin-top: 8px; text-align: left; width: 100%; }
+        .gcard .gi { font-size: 26px; }
+        .gcard .gt { flex: 1; min-width: 0; font-size: 13px; font-weight: 800; color: #fff; }
+        .gcard .gt small { display: block; font-size: 11px; font-weight: 600; color: #94a3b8; }
+        .gsec { font-size: 11px; font-weight: 800; color: #94a3b8; margin-top: 16px; text-align: left; }
+        .glabel { display: block; font-size: 11px; font-weight: 800; color: #94a3b8; margin: 12px 0 4px; text-align: left; }
+        .ch-board { display: grid; grid-template-columns: repeat(8, 1fr); border-radius: 14px; overflow: hidden; border: 1px solid #334155; margin: 10px 0; }
+        .ch-c { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; font-size: clamp(22px, 8.4vw, 38px); line-height: 1; padding: 0; }
+        .ch-c.l { background: #c7d2fe; } .ch-c.d { background: #6366f1; }
+        .ch-c.lm { box-shadow: inset 0 0 0 100px rgba(250,204,21,.4); }
+        .ch-c.sel { box-shadow: inset 0 0 0 100px rgba(34,197,94,.55); }
+        .ch-c.tg::after { content: ''; position: absolute; width: 30%; height: 30%; border-radius: 50%; background: rgba(15,23,42,.45); }
+        .pw { color: #fff; text-shadow: 0 0 2px #0f172a, 0 0 3px #0f172a, 0 1px 2px #0f172a; }
+        .pb { color: #0f172a; text-shadow: 0 0 2px #e2e8f0; }
+        .xo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+        .xo button { aspect-ratio: 1; border-radius: 18px; font-size: 44px; line-height: 1; background: #1e293b; border-bottom: 4px solid #0f172a; }
+        .xo button.w { background: #4338ca; }
+        .bs-grid { display: grid; gap: 2px; margin: 6px 0 10px; }
+        .bs-c { aspect-ratio: 1; border-radius: 5px; background: #1e3a5f; font-size: clamp(8px, 3vw, 14px); line-height: 1; color: #fff; display: flex; align-items: center; justify-content: center; padding: 0; }
+        .bs-c.ship { background: #64748b; } .bs-c.miss { background: #0f2a47; color: #7dd3fc; }
+        .bs-c.hit { background: #be123c; } .bs-c.hit.sunk { background: #7f1d1d; }
+        .bs-c:disabled { opacity: 1; }
+        .gtitle { font-size: 12px; font-weight: 800; color: #cbd5e1; text-align: left; }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
@@ -404,7 +437,7 @@
             <button id="navMap" class="nav-item" onclick="setViewMode('map')"><span class="ic">🗺️</span>Harita</button>
             <button class="nav-dice" onclick="openDice()" aria-label="Zar at">🎲</button>
             <button class="nav-item" onclick="openAddPlaceModal()"><span class="ic">➕</span>Ekle</button>
-            <button class="nav-item" onclick="openMore()"><span class="ic">☰</span>Menü</button>
+            <button id="navMore" class="nav-item" onclick="openMore()"><span class="ic">☰</span>Menü</button>
         </nav>
         <!-- DRAGGABLE & COLLAPSIBLE FLOATING ACTION BUTTON (FAB) -->
         <div id="fabContainer" class="fixed bottom-6 right-4 z-50 flex flex-col items-end gap-2.5 touch-none">
@@ -944,12 +977,14 @@ async function enterApp() {
         showToast(window.authMsg, 'error', 8000);
         return false;
     }
-    window.currentUser = { id: p.id, email: p.email, username: p.display_name, role: { founder: 'Kurucu', admin: 'Admin', member: 'User' }[p.role], can_add: p.can_add, can_edit: p.can_edit, can_delete: p.can_delete, can_rate: p.can_rate };
+    window.currentUser = { id: p.id, email: p.email, username: p.display_name, role: { founder: 'Kurucu', admin: 'Admin', member: 'User' }[p.role], can_add: p.can_add, can_edit: p.can_edit, can_delete: p.can_delete, can_rate: p.can_rate, can_play: p.can_play };
     document.getElementById('loginScreen').classList.add('hidden');
     document.getElementById('appContainer').classList.remove('hidden');
     await loadPlaces();
     initAppHeaderAndViews();
     startRealtime();
+    loadGames();
+    syncPush();
     if (isAdm()) await loadProfiles();
     return true;
 }
@@ -1027,8 +1062,9 @@ async function handleRegisterSubmit(e) {
 }
 
 async function handleLogout() {
+    await removePushSub();
     try { await supabaseClient.removeAllChannels(); } catch (e) {}
-    rtStarted = false; presenceState = {};
+    rtStarted = false; presenceState = {}; gamesList = []; curGameId = null; clearInterval(gameTick);
     await supabaseClient.auth.signOut();
     window.currentUser = null; placesData = [];
     document.getElementById('appContainer').classList.add('hidden');
@@ -1148,7 +1184,7 @@ function renderActiveUsersList() {
         return `<div class="bg-slate-950 p-3 rounded-2xl border border-slate-800 text-xs space-y-2">
           <div class="flex justify-between gap-2"><div><div class="font-bold text-white">👤 ${esc(u.display_name)} <span class="text-[10px] text-indigo-300">${ROLE_TR[u.role]}</span></div><div class="text-[11px] text-slate-400">${esc(u.email)}</div></div>
           <span class="text-[10px] font-bold ${ok ? 'text-emerald-400' : 'text-rose-400'}">${ok ? '🟢 Onaylı' : '🔴 Engelli'}</span></div>
-          <div class="flex gap-3 text-slate-300 text-[11px]">${chk('can_add', 'Ekleyebilir')}${chk('can_edit', 'Düzenleyebilir')}${chk('can_delete', 'Silebilir')}${chk('can_rate', 'Puanlayabilir')}</div>
+          <div class="flex gap-3 text-slate-300 text-[11px]">${chk('can_add', 'Ekleyebilir')}${chk('can_edit', 'Düzenleyebilir')}${chk('can_delete', 'Silebilir')}${chk('can_rate', 'Puanlayabilir')}${chk('can_play', 'Oyun')}</div>
           ${locked ? '' : `<div class="flex gap-2">
             ${founder ? `<select onchange="updateProfile('${u.id}',{role:this.value})" class="px-2 py-1 bg-slate-900 border border-slate-800 rounded-lg text-white"><option value="member" ${u.role === 'member' ? 'selected' : ''}>Üye</option><option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option></select>` : ''}
             <button onclick="updateProfile('${u.id}',{status:'${ok ? 'blocked' : 'approved'}'})" class="px-3 py-1 bg-slate-800 rounded-lg font-bold text-slate-200">${ok ? 'Engelle' : 'Engeli Kaldır'}</button></div>`}
@@ -1319,6 +1355,7 @@ function startRealtime() {
     supabaseClient.channel('db-changes')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'places' }, scheduleRefresh)
         .on('postgres_changes', { event: '*', schema: 'public', table: 'ratings' }, scheduleRefresh)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'games' }, onGameChange)
         .subscribe();
     const ch = supabaseClient.channel('online', { config: { presence: { key: window.currentUser.id } } });
     ch.on('presence', { event: 'sync' }, () => { presenceState = ch.presenceState(); renderOnlineList(); })
@@ -1715,6 +1752,306 @@ function applyTheme(k) {
 function openTheme() { applyTheme(localStorage.getItem('gg_theme') || 'gece'); document.getElementById('themeModal').classList.remove('hidden'); }
 function closeTheme() { document.getElementById('themeModal').classList.add('hidden'); }
 try { applyTheme(localStorage.getItem('gg_theme') || 'gece'); } catch (e) { applyTheme('gece'); }
+
+// ===== OYUNLAR: Satranç, XOX, Amiral Battı (davetli, anlık) =====
+const GAME_META = { chess: ['♟️', 'Satranç'], xox: ['❌', 'XOX'], battleship: ['🚢', 'Amiral Battı'] };
+const BS_FLEET = { 6: [3, 2, 2], 8: [4, 3, 3, 2], 10: [5, 4, 3, 3, 2] };
+const CH_SYM = { p: '♟', n: '♞', b: '♝', r: '♜', q: '♛', k: '♚' };
+let gamesList = [], playersList = [], curGameId = null, gameTick = null, chessSel = null, bsDraft = {}, gamesReady = true, gReload = null;
+const uid = () => window.currentUser.id;
+const canPlay = () => isAdm() || window.currentUser.can_play;
+const gBody = h => { document.getElementById('gamesBody').innerHTML = h; };
+const gOpp = g => g.p1 === uid() ? g.p2 : g.p1;
+const gOppName = g => g.p1 === uid() ? g.p2_name : g.p1_name;
+const curGame = () => gamesList.find(g => g.id === curGameId);
+
+async function loadGames() {
+    if (!window.currentUser) return;
+    const { data, error } = await supabaseClient.from('games').select('*').order('updated_at', { ascending: false }).limit(60);
+    if (error) { gamesReady = false; return; }
+    gamesReady = true; gamesList = data || [];
+    updateGameBadge();
+    if (!document.getElementById('gamesModal').classList.contains('hidden')) renderGamesView();
+}
+function updateGameBadge() {
+    const n = gamesList.filter(g => (g.status === 'invited' && g.p2 === uid()) || (g.status === 'active' && g.turn === uid())).length;
+    const b = document.getElementById('gameBadge'); if (b) { b.textContent = n; b.classList.toggle('hidden', !n); }
+    const nm = document.getElementById('navMore'); if (nm) nm.classList.toggle('dot', n > 0);
+}
+function onGameChange(p) {
+    const n = p.new || {}, modalOpen = !document.getElementById('gamesModal').classList.contains('hidden');
+    if (p.eventType === 'INSERT' && n.p2 === uid() && n.status === 'invited') showToast(`🎮 ${n.p1_name} seni ${GAME_META[n.type][1]} oyununa davet etti!`, 'info', 6000);
+    else if (p.eventType === 'UPDATE' && n.status === 'active' && n.turn === uid() && !(modalOpen && curGameId === n.id)) showToast(`🔴 ${GAME_META[n.type][1]}: sıra sende!`, 'info', 4000);
+    clearTimeout(gReload); gReload = setTimeout(loadGames, 300);
+}
+function openGames() {
+    if (!canPlay()) { showToast('🚫 Oyun oynama yetkiniz yok.', 'error'); return; }
+    curGameId = null; document.getElementById('gamesModal').classList.remove('hidden');
+    renderGamesView(); loadGames();
+}
+function closeGames() { clearInterval(gameTick); document.getElementById('gamesModal').classList.add('hidden'); }
+function renderGamesView() { if (curGameId && curGame()) renderGame(); else { curGameId = null; renderLobby(); } }
+function backToLobby() { curGameId = null; chessSel = null; renderLobby(); }
+function openGame(id) { curGameId = id; chessSel = null; renderGame(); }
+
+function renderLobby() {
+    clearInterval(gameTick);
+    if (!gamesReady) { gBody('<div class="dice-title">🎮 Oyunlar</div><div class="px-3 py-2 rounded-2xl border border-rose-600 bg-rose-950 text-rose-200 text-[12px] font-bold mt-3">Oyun tabloları bulunamadı. Supabase SQL dosyasını (BÖLÜM 6) çalıştırmalısın.</div>'); return; }
+    const inv = gamesList.filter(g => g.status === 'invited' && g.p2 === uid()), sent = gamesList.filter(g => g.status === 'invited' && g.p1 === uid());
+    const act = gamesList.filter(g => g.status === 'active'), fin = gamesList.filter(g => g.status === 'finished');
+    const wins = fin.filter(g => g.winner === uid()).length, loss = fin.filter(g => g.winner && g.winner !== uid()).length;
+    const card = (g, right, click) => `<div class="gcard" ${click ? `onclick="openGame('${g.id}')" style="cursor:pointer"` : ''}><span class="gi">${GAME_META[g.type][0]}</span><div class="gt">${GAME_META[g.type][1]} · ${esc(gOppName(g))}<small>${right.sub}</small></div>${right.btn || ''}</div>`;
+    gBody(`<div class="dice-title">🎮 Oyunlar</div><div class="dice-sub">Skorun: 🏆 ${wins} galibiyet · ${loss} mağlubiyet</div>
+        <button class="act main" style="width:100%;margin-top:14px" onclick="openNewGame()">➕ Yeni Oyun Kur</button>
+        ${inv.length ? '<div class="gsec">📩 DAVETLER</div>' + inv.map(g => card(g, { sub: `${esc(g.p1_name)} davet etti`, btn: `<button class="act main" style="height:38px" onclick="acceptGame('${g.id}')">Kabul</button><button class="act danger" style="height:38px;min-width:38px;padding:0 10px" onclick="delGame('${g.id}')">✕</button>` })).join('') : ''}
+        ${act.length ? '<div class="gsec">▶️ DEVAM EDENLER</div>' + act.map(g => card(g, { sub: g.turn === uid() ? '🔴 Sıra sende' : '⏳ Rakipte' }, true)).join('') : ''}
+        ${sent.length ? '<div class="gsec">⌛ CEVAP BEKLENENLER</div>' + sent.map(g => card(g, { sub: 'Davet gönderildi', btn: `<button class="act" style="height:38px;min-width:38px;padding:0 10px" onclick="delGame('${g.id}')">İptal</button>` })).join('') : ''}
+        ${fin.length ? '<div class="gsec">🏁 BİTENLER</div>' + fin.slice(0, 8).map(g => card(g, { sub: g.winner ? (g.winner === uid() ? '🏆 Kazandın' : '😔 Kaybettin') : '🤝 Berabere', btn: `<button class="act" style="height:38px;min-width:38px;padding:0 10px" onclick="event.stopPropagation();delGame('${g.id}')">🗑️</button>` }, true)).join('') : ''}
+        ${!inv.length && !act.length && !sent.length && !fin.length ? '<div class="dice-sub" style="margin-top:18px">Henüz oyun yok. Yeni oyun kurup birini davet et!</div>' : ''}`);
+}
+
+async function openNewGame() {
+    const { data, error } = await supabaseClient.rpc('list_players');
+    if (error) { showToast('❌ Oyuncular alınamadı. SQL (BÖLÜM 6) çalıştırıldı mı?', 'error'); return; }
+    playersList = data || [];
+    if (!playersList.length) { showToast('Davet edebileceğin onaylı kullanıcı yok.', 'info'); return; }
+    gBody(`<div class="dice-title">➕ Yeni Oyun</div>
+        <label class="glabel">Oyun</label><select id="ngType" class="field" onchange="onNgType()"><option value="chess">♟️ Satranç</option><option value="xox">❌ XOX</option><option value="battleship">🚢 Amiral Battı</option></select>
+        <label class="glabel">Rakip</label><select id="ngOpp" class="field">${playersList.map(p => `<option value="${p.id}">${esc(p.display_name)}</option>`).join('')}</select>
+        <label class="glabel">Hamle süresi (sen belirlersin)</label><select id="ngTime" class="field"><option value="0">Sınırsız</option><option value="30">30 saniye</option><option value="60">1 dakika</option><option value="120">2 dakika</option><option value="300">5 dakika</option></select>
+        <div id="ngChess"><label class="glabel">Rengin</label><select id="ngColor" class="field"><option value="w">Beyaz (ilk sen oynarsın)</option><option value="b">Siyah</option><option value="r">Rastgele</option></select></div>
+        <div id="ngBs" class="hidden"><label class="glabel">Tahta boyutu</label><select id="ngSize" class="field"><option value="10">10×10 (5 gemi)</option><option value="8">8×8 (4 gemi)</option><option value="6">6×6 (3 gemi)</option></select>
+        <label class="glabel">Atış hakkı (kişi başı)</label><select id="ngShots" class="field"><option value="0">Sınırsız</option><option value="20">20 atış</option><option value="30">30 atış</option><option value="50">50 atış</option></select>
+        <label class="glabel">İsabet edince</label><select id="ngExtra" class="field"><option value="0">Sıra rakibe geçer</option><option value="1">Tekrar atış hakkı</option></select></div>
+        <div class="dice-sub" style="margin-top:10px">Süre dolarsa rakip galibiyeti ilan edebilir.</div>
+        <button class="act main" style="width:100%;margin-top:14px" onclick="createGame()">🎮 Daveti Gönder</button>
+        <button class="act" style="width:100%;margin-top:8px" onclick="renderLobby()">← Geri</button>`);
+    onNgType();
+}
+function onNgType() {
+    const t = document.getElementById('ngType').value;
+    document.getElementById('ngChess').classList.toggle('hidden', t !== 'chess');
+    document.getElementById('ngBs').classList.toggle('hidden', t !== 'battleship');
+}
+async function createGame() {
+    const v = id => document.getElementById(id).value, type = v('ngType'), opp = v('ngOpp');
+    const oppName = (playersList.find(p => p.id === opp) || {}).display_name || '';
+    const settings = { time: +v('ngTime') };
+    let state = {}, turn = uid();
+    if (type === 'chess') {
+        const c = v('ngColor'), white = c === 'b' ? opp : c === 'r' ? (Math.random() < .5 ? uid() : opp) : uid();
+        state = { fen: new Chess().fen(), white, last: null }; turn = white;
+    } else if (type === 'xox') state = { board: Array(9).fill('') };
+    else { Object.assign(settings, { size: +v('ngSize'), shots: +v('ngShots'), extra: v('ngExtra') === '1' }); state = { phase: 'place' }; turn = null; }
+    const { error } = await supabaseClient.from('games').insert({ type, p2: opp, p1_name: window.currentUser.username, p2_name: oppName, settings, state, turn });
+    if (error) { showToast('❌ Oyun kurulamadı: ' + error.message, 'error'); return; }
+    showToast('📩 Davet gönderildi!', 'success'); await loadGames(); renderLobby();
+}
+async function acceptGame(id) {
+    const { error } = await supabaseClient.from('games').update({ status: 'active' }).eq('id', id).eq('p2', uid()).eq('status', 'invited');
+    if (error) { showToast('❌ ' + error.message, 'error'); return; }
+    await loadGames(); openGame(id);
+}
+async function delGame(id) { await supabaseClient.from('games').delete().eq('id', id); await loadGames(); }
+async function finishGame(g, winner, result) {
+    const { error } = await supabaseClient.from('games').update({ status: 'finished', winner, result, turn: null }).eq('id', g.id).eq('status', 'active');
+    if (error) showToast('❌ ' + error.message, 'error');
+    await loadGames();
+}
+function resignGame() { const g = curGame(); if (g && confirm('Pes etmek istediğine emin misin?')) finishGame(g, gOpp(g), 'Pes etti'); }
+function claimTime() { const g = curGame(); if (g) supabaseClient.from('games').update({ status: 'finished', winner: uid(), result: 'Süre aşımı', turn: null }).eq('id', g.id).eq('status', 'active').eq('turn', gOpp(g)).then(loadGames); }
+async function sendMove(g, upd) {
+    Object.assign(g, upd, { updated_at: new Date().toISOString() }); renderGame();
+    const { error } = await supabaseClient.from('games').update(upd).eq('id', g.id).eq('turn', uid()).eq('status', 'active');
+    if (error) showToast('❌ Hamle gönderilemedi: ' + error.message, 'error');
+    await loadGames();
+}
+
+function renderGame() {
+    const g = curGame(); if (!g) { curGameId = null; renderLobby(); return; }
+    clearInterval(gameTick);
+    const [ic, name] = GAME_META[g.type], act = g.status === 'active', myTurn = act && g.turn === uid(), mineS = g.p1 === uid() ? g.s1 : g.s2;
+    let status;
+    if (g.status === 'finished') status = (g.winner ? (g.winner === uid() ? '🏆 Kazandın!' : `😔 ${esc(gOppName(g))} kazandı`) : '🤝 Berabere') + (g.result ? ` · ${esc(g.result)}` : '');
+    else if (g.type === 'battleship' && g.state.phase === 'place') status = mineS && mineS.ready ? '⏳ Rakip hazırlanıyor...' : '🚢 Filonu yerleştir';
+    else status = myTurn ? '🔴 Sıra sende' : `⏳ ${esc(gOppName(g))} oynuyor`;
+    const body = g.type === 'chess' ? renderChess(g, myTurn) : g.type === 'xox' ? renderXox(g, myTurn) : renderBs(g, myTurn);
+    gBody(`<div class="flex items-center justify-between"><button class="act" style="height:40px" onclick="backToLobby()">←</button>
+        <div style="text-align:center"><div class="dice-title" style="font-size:17px">${ic} ${name}</div><div class="dice-sub">${esc(g.p1_name)} vs ${esc(g.p2_name)}</div></div><div style="width:44px"></div></div>
+        <div class="dice-sub" style="text-align:center;margin-top:12px;font-size:14px;font-weight:800;color:#e2e8f0">${status}</div>
+        <div id="gTimer" class="dice-sub" style="text-align:center"></div><div id="gClaim"></div>${body}
+        ${act ? '<button class="act danger" style="width:100%;margin-top:10px" onclick="resignGame()">🏳️ Pes Et</button>' : '<button class="act main" style="width:100%;margin-top:10px" onclick="backToLobby()">Lobiye dön</button>'}`);
+    startTick(g, myTurn);
+    if (g.type === 'battleship' && g.state.phase === 'place' && g.s1 && g.s1.ready && g.s2 && g.s2.ready && g.p1 === uid()) startBattle(g);
+}
+function startTick(g, myTurn) {
+    const t = (g.settings && g.settings.time) || 0, el = document.getElementById('gTimer'), cl = document.getElementById('gClaim');
+    if (!t || g.status !== 'active' || !g.turn || !el) return;
+    const f = () => {
+        const left = Math.ceil(t - (Date.now() - Date.parse(g.updated_at)) / 1000);
+        if (left > 0) { el.textContent = `⏱️ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; cl.innerHTML = ''; }
+        else if (myTurn) el.textContent = '⏱️ Süren doldu!';
+        else { el.textContent = '⏱️ Rakibin süresi doldu'; if (!cl.firstChild) cl.innerHTML = '<button class="act amber" style="width:100%;margin-top:6px" onclick="claimTime()">Galibiyeti al</button>'; }
+    };
+    f(); gameTick = setInterval(f, 1000);
+}
+
+// ----- Satranç -----
+function renderChess(g, myTurn) {
+    const ch = new Chess(g.state.fen), white = g.state.white === uid(), board = ch.board(), targets = new Set(), last = g.state.last || {};
+    if (chessSel && myTurn) ch.moves({ square: chessSel, verbose: true }).forEach(m => targets.add(m.to));
+    let h = '<div class="ch-board">';
+    for (let ri = 0; ri < 8; ri++) for (let ci = 0; ci < 8; ci++) {
+        const r = white ? ri : 7 - ri, c = white ? ci : 7 - ci, sq = 'abcdefgh'[c] + (8 - r), p = board[r][c];
+        h += `<button class="ch-c ${(r + c) % 2 ? 'd' : 'l'} ${sq === chessSel ? 'sel' : ''} ${targets.has(sq) ? 'tg' : ''} ${sq === last.from || sq === last.to ? 'lm' : ''}" onclick="chessTap('${sq}')">${p ? `<span class="${p.color === 'w' ? 'pw' : 'pb'}">${CH_SYM[p.type]}</span>` : ''}</button>`;
+    }
+    h += '</div>';
+    if (g.status === 'active' && ch.in_check()) h += '<div class="dice-sub" style="text-align:center;color:#fca5a5;font-weight:800">⚠️ Şah!</div>';
+    return h + `<div class="dice-sub" style="text-align:center">Sen: ${white ? '⚪ Beyaz' : '⚫ Siyah'}</div>`;
+}
+function chessTap(sq) {
+    const g = curGame(); if (!g || g.status !== 'active' || g.turn !== uid()) return;
+    const ch = new Chess(g.state.fen);
+    if (chessSel) {
+        const mv = ch.moves({ square: chessSel, verbose: true }).find(m => m.to === sq);
+        if (mv) {
+            ch.move({ from: chessSel, to: sq, promotion: 'q' }); chessSel = null;
+            const upd = { state: { ...g.state, fen: ch.fen(), last: { from: mv.from, to: mv.to } }, turn: gOpp(g) };
+            if (ch.game_over()) { Object.assign(upd, { turn: null, status: 'finished' }); if (ch.in_checkmate()) { upd.winner = uid(); upd.result = 'Şah mat'; } else { upd.winner = null; upd.result = ch.in_stalemate() ? 'Pat' : 'Beraberlik'; } }
+            sendMove(g, upd); return;
+        }
+    }
+    const p = ch.get(sq); chessSel = p && p.color === ch.turn() ? sq : null; renderGame();
+}
+
+// ----- XOX -----
+const XOX_L = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+const xoxWin = b => XOX_L.find(l => b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) || null;
+function renderXox(g, myTurn) {
+    const b = g.state.board, w = xoxWin(b) || [];
+    return `<div class="xo">${b.map((x, i) => `<button class="${w.includes(i) ? 'w' : ''}" onclick="xoxTap(${i})">${x === 'X' ? '❌' : x === 'O' ? '⭕' : ''}</button>`).join('')}</div><div class="dice-sub" style="text-align:center">Sen: ${g.p1 === uid() ? '❌' : '⭕'}</div>`;
+}
+function xoxTap(i) {
+    const g = curGame(); if (!g || g.status !== 'active' || g.turn !== uid() || g.state.board[i]) return;
+    const b = [...g.state.board]; b[i] = g.p1 === uid() ? 'X' : 'O';
+    const upd = { state: { board: b }, turn: gOpp(g) };
+    if (xoxWin(b)) Object.assign(upd, { status: 'finished', winner: uid(), result: 'Üçleme', turn: null });
+    else if (b.every(Boolean)) Object.assign(upd, { status: 'finished', winner: null, result: 'Berabere', turn: null });
+    sendMove(g, upd);
+}
+
+// ----- Amiral Battı -----
+function bsRandom(size, fleet) {
+    for (let a = 0; a < 200; a++) {
+        const used = new Set(), ships = []; let ok = true;
+        for (const len of fleet) {
+            let placed = false;
+            for (let t = 0; t < 100 && !placed; t++) {
+                const h = Math.random() < .5, r = Math.floor(Math.random() * (h ? size : size - len + 1)), c = Math.floor(Math.random() * (h ? size - len + 1 : size));
+                const cells = Array.from({ length: len }, (_, i) => h ? r * size + c + i : (r + i) * size + c);
+                if (cells.some(x => used.has(x))) continue;
+                cells.forEach(x => used.add(x)); ships.push(cells); placed = true;
+            }
+            if (!placed) { ok = false; break; }
+        }
+        if (ok) return ships;
+    }
+    return [];
+}
+function bsGrid(size, fn, click) {
+    let h = `<div class="bs-grid" style="grid-template-columns:repeat(${size},1fr)">`;
+    for (let i = 0; i < size * size; i++) { const [cls, txt] = fn(i); h += `<button class="bs-c ${cls}" ${click ? `onclick="bsFire(${i})"` : 'disabled'}>${txt}</button>`; }
+    return h + '</div>';
+}
+function renderBs(g, myTurn) {
+    const size = g.settings.size || 10, fleet = BS_FLEET[size], isP1 = g.p1 === uid(), mine = isP1 ? g.s1 : g.s2, theirs = isP1 ? g.s2 : g.s1;
+    if (g.state.phase === 'place') {
+        if (!bsDraft[g.id]) bsDraft[g.id] = bsRandom(size, fleet);
+        const ships = (mine && mine.ships) || bsDraft[g.id], set = new Set(ships.flat());
+        return `<div class="gtitle">Filon (${fleet.join('-')} uzunluğunda ${fleet.length} gemi)</div>` + bsGrid(size, i => [set.has(i) ? 'ship' : '', ''], false)
+            + (mine && mine.ready ? '<div class="dice-sub" style="text-align:center">✅ Hazırsın. Rakip bekleniyor...</div>'
+                : '<div class="row2"><button class="act" onclick="bsShuffle()">🔀 Karıştır</button><button class="act main" onclick="bsReady()">✅ Hazırım</button></div>')
+            + settingsLine(g);
+    }
+    const shots = g.state.shots || {}, myShots = shots[uid()] || [], oppShots = shots[gOpp(g)] || [], oppSet = new Set(theirs.ships.flat()), mySet = new Set(mine.ships.flat());
+    const sunk = new Set(theirs.ships.filter(s => s.every(x => myShots.includes(x))).flat()), fin = g.status === 'finished';
+    const hits = myShots.filter(x => oppSet.has(x)).length, total = oppSet.size, lim = g.settings.shots || 0;
+    return `<div class="gtitle">🎯 Rakip suları — ${hits}/${total} isabet${lim ? ` · kalan atış: ${Math.max(0, lim - myShots.length)}` : ''}</div>`
+        + bsGrid(size, i => myShots.includes(i) ? (oppSet.has(i) ? [sunk.has(i) ? 'hit sunk' : 'hit', sunk.has(i) ? '🔥' : '💥'] : ['miss', '•']) : [fin && oppSet.has(i) ? 'ship' : '', ''], myTurn)
+        + '<div class="gtitle">🚢 Senin filon</div>'
+        + bsGrid(size, i => mySet.has(i) ? [oppShots.includes(i) ? 'ship hit' : 'ship', oppShots.includes(i) ? '💥' : ''] : (oppShots.includes(i) ? ['miss', '•'] : ['', '']), false)
+        + settingsLine(g);
+}
+const settingsLine = g => `<div class="dice-sub" style="text-align:center">${g.settings.shots ? `Atış hakkı: ${g.settings.shots}` : 'Atış hakkı sınırsız'} · ${g.settings.extra ? 'İsabette tekrar atış' : 'Sıra değişir'}</div>`;
+function bsShuffle() { const g = curGame(), size = g.settings.size || 10; bsDraft[g.id] = bsRandom(size, BS_FLEET[size]); renderGame(); }
+async function bsReady() {
+    const g = curGame(), ships = bsDraft[g.id], col = g.p1 === uid() ? 's1' : 's2';
+    if (!ships || !ships.length) return;
+    g[col] = { ships, ready: true }; renderGame();
+    const { error } = await supabaseClient.from('games').update({ [col]: { ships, ready: true } }).eq('id', g.id);
+    if (error) showToast('❌ ' + error.message, 'error');
+    await loadGames();
+}
+async function startBattle(g) {
+    await supabaseClient.from('games').update({ state: { phase: 'play', shots: {} }, turn: g.p1 }).eq('id', g.id).eq('state->>phase', 'place');
+    await loadGames();
+}
+function bsFire(i) {
+    const g = curGame(); if (!g || g.status !== 'active' || g.turn !== uid() || g.state.phase !== 'play') return;
+    const me = uid(), opp = gOpp(g), shots = g.state.shots || {}, mine = shots[me] || [], theirShots = shots[opp] || [];
+    if (mine.includes(i)) return;
+    const isP1 = g.p1 === me, oppCells = (isP1 ? g.s2 : g.s1).ships.flat(), myCells = (isP1 ? g.s1 : g.s2).ships.flat();
+    const hit = oppCells.includes(i), newMine = [...mine, i], st = g.settings, lim = st.shots || 0;
+    const upd = { state: { ...g.state, shots: { ...shots, [me]: newMine } } };
+    if (oppCells.every(x => newMine.includes(x))) Object.assign(upd, { status: 'finished', winner: me, result: 'Tüm gemiler battı', turn: null });
+    else {
+        const done = id => lim > 0 && (id === me ? newMine : theirShots).length >= lim, other = id => id === me ? opp : me;
+        let next = hit && st.extra ? me : opp;
+        if (done(next)) next = done(other(next)) ? null : other(next);
+        if (next === null) {
+            const mh = newMine.filter(x => oppCells.includes(x)).length, oh = theirShots.filter(x => myCells.includes(x)).length;
+            Object.assign(upd, { status: 'finished', winner: mh > oh ? me : oh > mh ? opp : null, result: `Atış hakkı bitti (${mh}-${oh} isabet)`, turn: null });
+        } else upd.turn = next;
+    }
+    sendMove(g, upd);
+}
+
+
+// ===== PWA + BİLDİRİMLER (sıra sende / davet) =====
+const VAPID_PUBLIC = 'BAEe49bAhUoZ0OfFdTQDrfd6jQVFG_qovfYnhb1MKpg9WUUnFe5XIJst4PT11XveH1cie3b8HIwQvmdvcrr5Z0U';
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+const urlB64 = s => { const b = (s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/'), r = atob(b); return Uint8Array.from([...r].map(c => c.charCodeAt(0))); };
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone = () => navigator.standalone || window.matchMedia('(display-mode: standalone)').matches;
+
+async function savePushSub(sub) {
+    const j = sub.toJSON();
+    const { error } = await supabaseClient.rpc('save_push_sub', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
+    return !error;
+}
+async function enablePush() {
+    if (isIOS && !isStandalone()) { alert('iPhone için: Safari\'de siteyi aç > Paylaş (□↑) > "Ana Ekrana Ekle". Sonra ana ekrandaki Gezelim simgesinden açıp bu butona tekrar bas.'); return; }
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) { showToast('❌ Bu tarayıcı bildirimleri desteklemiyor.', 'error'); return; }
+    try {
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') { showToast('🔕 Bildirim izni verilmedi. Tarayıcı site ayarlarından açabilirsin.', 'error', 6000); return; }
+        const reg = await navigator.serviceWorker.ready;
+        const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64(VAPID_PUBLIC) });
+        if (await savePushSub(sub)) showToast('🔔 Bildirimler açıldı! Rakip oynayınca haber alacaksın.', 'success', 5000);
+        else showToast('❌ Bildirim kaydedilemedi. SQL (BÖLÜM 7) çalıştırıldı mı?', 'error', 6000);
+    } catch (e) { console.error(e); showToast('❌ Bildirim açılamadı: ' + e.message, 'error', 6000); }
+}
+async function syncPush() {
+    try {
+        if (!('serviceWorker' in navigator) || !('Notification' in window) || Notification.permission !== 'granted') return;
+        const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+        if (sub) await savePushSub(sub);
+    } catch (e) {}
+}
+async function removePushSub() {
+    try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await supabaseClient.from('push_subs').delete().eq('endpoint', sub.endpoint); } catch (e) {}
+}
+
 </script>
 <div id="detailModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-end sm:items-center justify-center p-3">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-3xl p-5 shadow-2xl space-y-3">
@@ -1740,6 +2077,8 @@ try { applyTheme(localStorage.getItem('gg_theme') || 'gece'); } catch (e) { appl
 <div id="moreSheet" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-end sm:items-center justify-center p-3" onclick="if(event.target===this)closeMore()">
     <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-3xl p-4 shadow-2xl space-y-2">
         <button class="act main w-full" style="width:100%" onclick="closeMore();shareViaWhatsApp()">💬 Ortak Listeyi Paylaş</button>
+        <button class="act w-full" style="width:100%" onclick="closeMore();enablePush()">🔔 Bildirimleri Aç</button>
+        <button class="act w-full" style="width:100%" onclick="closeMore();openGames()">🎮 Oyunlar <span id="gameBadge" class="hidden" style="background:#f43f5e;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px">0</span></button>
         <button class="act w-full" style="width:100%" onclick="closeMore();openTheme()">🎨 Tema & Arka Plan</button>
         <button class="act w-full" style="width:100%" onclick="closeMore();openReco('')">💡 Tavsiye Keşfet</button>
         <button class="act w-full" style="width:100%" onclick="closeMore();triggerRandomPlacePicker()">🎯 Listemden Rastgele Seç</button>
@@ -1760,5 +2099,7 @@ try { applyTheme(localStorage.getItem('gg_theme') || 'gece'); } catch (e) { appl
         <button class="act w-full" style="width:100%" onclick="closeTheme()">Kapat</button>
     </div>
 </div>
+<div id="gamesModal" class="dice-wrap hidden"><div class="dice-sheet" style="text-align:left"><div id="gamesBody"></div>
+    <button class="act" style="width:100%;margin-top:12px;background:transparent;color:#64748b" onclick="closeGames()">Kapat</button></div></div>
 </body>
 </html>
